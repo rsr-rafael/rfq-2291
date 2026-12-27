@@ -1,0 +1,13 @@
+﻿Pos;Menge pro Baugruppe;Bezeichnung (Kunde);Hersteller;Herstellerteilenummer;Referenzen;Bemerkung;Angebotene Herstellerteilenummer;Verfügbarkeit/Lieferzeit;Kommentar/Rückfrage
+1;1;MCU stm32g474 48pin ufqfpn;ST;STM32G474CEU6;U3;;;;
+2;1;Gate-Treiber 3ph BLDC;TI;DRV8323SRTAT;U4;;;;
+3;6;N-FET TSON;Toshiba;TPN19008QM,LQ;Q1-Q6;;;;
+4;1;Drehgeber magn. 14bit TSSOP14;Infineon (ehem. ams OSRAM);AS5047P-ATSM;U6;;;;
+5;1;CAN FD Transceiver SO8;TI;TCAN1057AEVDRQ1;U5;keine Alternative;;;
+6;1;Step-Down Regler;Analog Devices;MAX15062BATA+T;U1;;;;
+7;1;LDO 3V3 SOT23-5;TI;TLV70233PDBVR;U2;;;;
+8;12;Kerko 4u7 1206;;;C38-C49;Zwischenkreis;;;
+9;11;cap 100n 0402 x7r 16v;;;C6,C9,C11-C13,C26-C30,C37;beliebig;;;
+10;3;Shunt 2mOhm 0805;Stackpole;CSSH0805FT2L00;R6,R9,R12;;;;
+11;1;Drossel 47uH;Wurth Electronics;74404042470;L1;;;;
+12;1;Stecker JST PH 3pol SMD liegend;JST;S3B-PH-SM4-TB(LF)(SN);CAN1;Alternative ok nach Freigabe;;;

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact model: what the four parts could bring in a year</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Look follows luminovo.com, as in sales/index.html. Rinter and ABC Social are licensed, so they are named but not shipped;
+     Instrument Sans and Schibsted Grotesk (open licence) are the closest free ones. */
+  :root { --ink:#1e0500; --ink2:#4b3733; --ink3:#62504d; --canvas:#ece4e0; --paper:#fcfbfa; --line:#e8e6e5; --line2:#d2cdcc;
+    --acid:#f0ff65; --violet:#6e45c2; --focus:#8c5cf0; --ok:#006450; --okbg:#ddf2e4; --bad:#992f2f; --badbg:#ffe5e5; --mut:#d4cdca;
+    --display:"Rinter","Instrument Sans","Helvetica Neue",Arial,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--canvas); color:var(--ink); font:400 16px/1.5 "ABC Social","Schibsted Grotesk","Helvetica Neue",Arial,sans-serif; }
+  .w { max-width:1200px; margin:0 auto; padding:0 24px; }
+  a { color:var(--violet); }
+  :focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .hero { background:radial-gradient(90% 90% at 88% 0%,#4b3733cc,transparent 70%),linear-gradient(165deg,#351e1a,#1e0500 58%); color:var(--paper); }
+  .hero .w { position:relative; padding-top:28px; padding-bottom:48px; }
+  .hero .logo { display:block; width:148px; height:auto; margin-bottom:64px; }
+  .hero .mark { position:absolute; right:24px; top:50%; translate:0 -50%; width:250px; height:auto; opacity:.07; }
+  h1,h2 { font-family:var(--display); font-weight:400; text-wrap:balance; }
+  .two { margin-top:16px; }
+  h1 { font-size:clamp(36px,4.8vw,60px); line-height:1.06; max-width:19ch; }
+  h2 { font-size:28px; line-height:1.2; margin-bottom:8px; }
+  h3 { font-size:16px; font-weight:600; }
+  .intro { margin-top:20px; max-width:62ch; color:var(--mut); font-size:18px; line-height:27px; }
+  .sub { color:var(--ink2); max-width:70ch; margin-bottom:20px; }
+
+  .bar { position:sticky; top:0; z-index:5; background:var(--ink); color:var(--paper); border-top:1px solid #fcfbfa24; }
+  .bar :focus-visible { outline-color:#c6a7ff; }
+  .bar .w { display:grid; grid-template-columns:auto 1fr; gap:16px 48px; align-items:center; padding-top:16px; padding-bottom:16px; }
+  .seg { justify-self:start; display:inline-flex; background:#fcfbfa14; border-radius:8px; padding:4px; }
+  .seg button { font:inherit; color:var(--paper); background:none; border:0; border-radius:6px; padding:8px 14px; cursor:pointer; }
+  .seg button[aria-pressed=true] { background:var(--acid); color:var(--ink); font-weight:500; }
+  .sum { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:8px 24px; }
+  .sum dt { color:var(--mut); font-size:14px; }
+  .sum dd { font-family:var(--display); font-size:28px; line-height:1.15; white-space:nowrap; }
+
+  section { padding:44px 0 0; }
+  .card { background:var(--paper); border-radius:10px; padding:28px; box-shadow:0 20px 20px -10px #34274d0a,0 10px 10px -5px #34274d0a; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:12px 16px 12px 0; border-bottom:1px solid var(--line2); vertical-align:top; }
+  th { font-weight:500; color:var(--ink3); font-size:14px; }
+  tbody th { color:var(--ink); font-size:16px; font-weight:600; }
+  td.n,th.n { text-align:right; white-space:nowrap; }
+  #rows td:nth-child(7), th:nth-child(7) { padding-left:20px; }
+  tr:last-child td, tr:last-child th { border-bottom:0; }
+  td small, th small { display:block; color:var(--ink3); font-size:14px; font-weight:400; }
+  .track { height:10px; min-width:120px; margin-top:7px; }
+  .fill { height:10px; background:var(--violet); border-radius:0 4px 4px 0; min-width:2px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-top:16px; max-width:80ch; }
+  .check input { width:18px; height:18px; margin-top:3px; accent-color:var(--violet); flex:none; }
+  .note { color:var(--ink3); font-size:14px; margin-top:12px; max-width:80ch; }
+
+  .two { display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:start; }
+  .verdict { font-family:var(--display); font-size:28px; line-height:1.22; margin-bottom:14px; }
+  .tag { display:inline-block; border-radius:4px; padding:3px 9px; font-size:14px; font-weight:500; margin-bottom:12px; }
+  .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:var(--badbg); color:var(--bad); }
+  .pay { margin-top:14px; } .pay td, .pay th { padding:9px 12px 9px 0; } .pay td:last-child, .pay th:last-child { padding-right:0; } .pay tbody th { font-weight:400; }
+  .pay .up { color:var(--ok); font-weight:600; } .pay .dn { color:var(--bad); font-weight:600; }
+  ol.steps { list-style:none; margin-top:16px; }
+  ol.steps li { display:grid; grid-template-columns:86px 1fr; gap:16px; padding:12px 0; border-top:1px solid var(--line2); }
+  ol.steps b { font-weight:600; }
+  .top3 li { list-style:none; padding:12px 0; border-top:1px solid var(--line2); }
+  .top3 li:first-child { border-top:0; padding-top:0; }
+
+  .groups { columns:2; column-gap:20px; }
+  .groups .card { break-inside:avoid; margin-bottom:20px; }
+  .f { padding:16px 0; border-top:1px solid var(--line2); }
+  .f:first-of-type { margin-top:12px; }
+  .f .r { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  .f label { font-weight:500; }
+  .box { display:flex; align-items:center; gap:6px; flex:none; }
+  .box input { width:92px; font:inherit; color:var(--ink); background:#fff; border:1px solid #8e8280; border-radius:6px; padding:7px 9px; text-align:right; }
+  .box span { width:22px; color:var(--ink3); }
+  input[type=range] { width:100%; margin:10px 0 6px; accent-color:var(--violet); }
+  .src { font-size:14px; color:var(--ink3); }
+  .src b { font-weight:600; color:var(--ink2); }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 20px; align-items:center; }
+  .btn { font:inherit; font-weight:500; background:linear-gradient(90deg,#1e0500,#4b3733 50%,#1e0500); color:var(--paper); border:0; border-radius:6px; padding:12px 16px; cursor:pointer; transition:filter .3s; }
+  .btn:hover { filter:brightness(1.35); }
+  .btn.s { background:#1e050014; color:var(--ink); }
+  footer.w { padding-top:44px; padding-bottom:64px; color:var(--ink2); }
+  footer p { max-width:80ch; margin-top:10px; }
+  @media (max-width:900px) { .hero .mark { display:none; } .two { grid-template-columns:1fr; } .groups { columns:1; } .bar .w { grid-template-columns:1fr; gap:10px; } }
+  @media (max-width:980px) {
+    .stack thead { display:none; } .stack tr { display:block; padding:14px 0; border-bottom:1px solid var(--line2); } .stack tr:last-child { border:0; }
+    .stack td,.stack tbody th,#rows td:nth-child(7) { padding-left:0; display:flex; justify-content:space-between; gap:16px; border:0; padding:3px 0; text-align:right; white-space:normal; }
+    .stack tbody th { display:block; text-align:left; } .stack td::before { content:attr(data-l); color:var(--ink3); text-align:left; } .stack .track { display:none; }
+  }
+  @media (max-width:560px) {
+    .w { padding:0 16px; } .card { padding:18px; }
+    .bar .w { padding-top:10px; padding-bottom:10px; } .sum { grid-template-columns:repeat(3,auto); gap:4px 12px; } .sum .c { display:none; } .sum dd { font-size:20px; } .sum dt { font-size:13px; }
+    .seg button { padding:5px 12px; } h1 { font-size:34px; }
+    ol.steps li { grid-template-columns:70px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#f0ff65;color:#1e0500;font:14px/20px 'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;padding:8px 16px;text-align:center">Prototype by a job applicant, not an official Luminovo page.</div>
+<header class="hero"><div class="w">
+  <svg class="mark" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M18.9106 6.22423V18.7058H10.0987C10.0987 18.7058 10.6869 6.22423 18.9106 6.22423Z"/><path d="M0 12.4816V3.15511e-05H8.81194C8.81194 3.15511e-05 8.22373 12.4816 0 12.4816Z"/><path d="M10.3979 0H12.3974C15.9936 0 18.9106 2.78772 18.9106 6.22423L9.08203 6.22434C10.2514 3.10939 10.3979 0 10.3979 0Z"/><path d="M8.51317 18.7058H6.51365C2.91747 18.7058 0 15.9181 0 12.4816L9.82907 12.4814C8.65967 15.5964 8.51317 18.7058 8.51317 18.7058Z"/></svg>
+  <svg class="logo" viewBox="0 0 140 19" fill="currentColor" role="img" aria-label="Luminovo"><title>Luminovo</title><path d="M81.3165 0.000264257H78.3979V2.88735H81.3165V0.000264257Z"/><path d="M31.4972 12.5065C31.4972 14.2183 30.0943 15.606 28.3637 15.606L28.3634 0.000103552H31.4972V12.5065Z"/><path d="M81.3165 7.52526C81.3165 5.93087 80.0097 4.6383 78.3979 4.6383L78.3977 18.7058H81.3165V7.52526Z"/><path d="M39.6002 15.6062V18.706H31.4968C29.7663 18.706 28.3637 17.3178 28.3637 15.606L39.6002 15.6062Z"/><path d="M49.6725 18.706H52.5361V4.86372H49.6185V12.64C49.6185 15.2588 48.1056 16.488 46.4847 16.488C44.6747 16.488 43.486 15.3122 43.486 13.1477V4.86372H40.5684V13.5485C40.5684 17.1026 42.6216 19 45.6202 19C47.4032 19 48.7809 18.3318 49.6725 17.0224V18.706Z"/><path d="M58.0109 10.8763C58.0109 8.3376 59.4967 7.05489 61.1175 7.05489C62.7655 7.05489 64.0082 8.1239 64.0082 10.2884V18.706H66.9258V10.8763C66.9258 8.3643 68.4116 7.05489 70.0326 7.05489C71.6804 7.05489 72.923 8.1239 72.923 10.2884V18.706H75.8407V9.88753C75.8407 5.986 73.4633 4.54298 70.7349 4.54298C68.8168 4.54298 67.1689 5.34465 66.2234 6.86788C65.3319 5.23786 63.684 4.54298 62.036 4.54298C60.172 4.54298 58.7673 5.26455 57.9568 6.52044C57.9568 5.60551 57.207 4.86372 56.2819 4.86372H55.0933V18.706H58.0109V10.8763Z"/><path d="M86.7913 11.09C86.7913 8.36426 88.3043 7.05485 90.0332 7.05485C91.9512 7.05485 93.0859 8.36426 93.0859 10.4219V18.7059H96.0035V10.0745C96.0035 6.49371 94.0584 4.54294 90.9517 4.54294C89.1147 4.54294 87.6289 5.29121 86.7644 6.57393C86.7644 6.12034 86.5823 5.68531 86.258 5.36457C85.9338 5.04382 85.4941 4.86369 85.0355 4.86369C84.4188 4.86369 83.8737 4.86369 83.8737 4.86369V18.7059H86.7913V11.09Z"/><path d="M104.908 19C108.852 19 112.067 16.1139 112.067 11.678C112.067 7.3489 108.933 4.54294 104.908 4.54294C100.936 4.54294 97.7487 7.40229 97.7487 11.678C97.7487 16.194 100.936 19 104.908 19ZM104.908 16.4612C102.449 16.4612 100.747 14.5105 100.747 11.678C100.747 9.00562 102.422 7.08167 104.908 7.08167C107.366 7.08167 109.068 9.00562 109.068 11.678C109.068 14.5373 107.366 16.4612 104.908 16.4612Z"/><path d="M125.682 4.86372H122.765L118.956 15.4726L115.146 4.86372H112.067L117.281 18.706H120.468L125.682 4.86372Z"/><path d="M132.841 19C136.785 19 140 16.1139 140 11.678C140 7.3489 136.866 4.54294 132.841 4.54294C128.87 4.54294 125.682 7.40229 125.682 11.678C125.682 16.194 128.87 19 132.841 19ZM132.841 16.4612C130.383 16.4612 128.681 14.5105 128.681 11.678C128.681 9.00562 130.356 7.08167 132.841 7.08167C135.299 7.08167 137.001 9.00562 137.001 11.678C137.001 14.5373 135.299 16.4612 132.841 16.4612Z"/><path d="M18.9106 6.22423V18.7058H10.0987C10.0987 18.7058 10.6869 6.22423 18.9106 6.22423Z"/><path d="M0 12.4816V3.15511e-05H8.81194C8.81194 3.15511e-05 8.22373 12.4816 0 12.4816Z"/><path d="M10.3979 0H12.3974C15.9936 0 18.9106 2.78772 18.9106 6.22423L9.08203 6.22434C10.2514 3.10939 10.3979 0 10.3979 0Z"/><path d="M8.51317 18.7058H6.51365C2.91747 18.7058 0 15.9181 0 12.4816L9.82907 12.4814C8.65967 15.5964 8.51317 18.7058 8.51317 18.7058Z"/></svg>
+  <h1>What the four parts could bring Luminovo in a year</h1>
+  <p class="intro">Change any number and the page recalculates. I have no access to Luminovo's traffic, CRM or prices, so the inputs are my assumptions unless marked otherwise. Each one says why I chose it and where to find the real figure.</p>
+</div></header>
+
+<div class="bar"><div class="w">
+  <div class="seg" role="group" aria-label="Case">
+    <button id="bc" type="button">Careful</button><button id="ba" type="button">Ambitious</button>
+  </div>
+  <dl class="sum" aria-live="polite">
+    <div><dt>Qualified leads</dt><dd id="tq"></dd></div>
+    <div><dt>Pipeline</dt><dd id="tp"></dd></div>
+    <div><dt>First-year revenue</dt><dd id="tr"></dd></div>
+    <div class="c"><dt>External cost</dt><dd id="tc"></dd></div>
+  </dl>
+</div></div>
+
+<main class="w">
+<section>
+  <h2>From reach to revenue</h2>
+  <p class="sub">A qualified lead has a confirmed need and has been accepted by sales. Reach is only the starting point.</p>
+  <div class="card">
+    <table class="stack">
+      <thead><tr><th scope="col">Part</th><th scope="col" class="n">Reach</th><th scope="col" class="n">Meetings or requests</th><th scope="col" class="n">Qualified leads</th><th scope="col" class="n">Pipeline</th><th scope="col" class="n">Deals won</th><th scope="col">First-year revenue</th><th scope="col" class="n">Cost</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <label class="check"><input type="checkbox" id="all"><span>Count every meeting, including those that sales calls would have won without a kit or an alert. This is how the launch plan counts: its pipeline target of about €80,000 is the campaign row in the ambitious case.</span></label>
+    <p class="note" id="ov"></p>
+  </div>
+</section>
+
+<section>
+  <h2>Where the €5,000 goes</h2>
+  <div class="two">
+    <div class="card">
+      <span id="vt" class="tag"></span>
+      <p class="verdict">Put it into the campaign, but release it in three steps.</p>
+      <p id="vx"></p>
+      <table class="pay">
+        <thead><tr><th scope="col">Payback</th><th scope="col" class="n">Extra revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
+        <tbody id="pay"></tbody>
+      </table>
+      <p class="note" id="pn"></p>
+      <ol class="steps">
+        <li><b>€1,065</b><span>Freelancer and six prototypes. Next payment only if Luminovo's software catches at least two of the three problems in the blind run (18 to 22 January).</span></li>
+        <li><b>€3,400</b><span>Spent in total by the end of wave 1, about. Stop here if fewer than 3 meetings are held by 26 February.</span></li>
+        <li><b>€4,555</b><span>Total with wave 2. By 10 May, compare the kit accounts with the accounts that only got a call. If the kits brought no more meetings, don't repeat it.</span></li>
+      </ol>
+      <p class="note" id="vo"></p>
+    </div>
+    <div class="card">
+      <h3>Which number to check first</h3>
+      <p class="note" style="margin:4px 0 16px">What happens to the total first-year revenue if one input is only half of what is set here.</p>
+      <ul class="top3" id="top3"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What to look at after 30 and 90 days</h2>
+  <p class="sub">Revenue takes longer than 90 days to show, so these are earlier signs. The numbers follow the inputs. Campaign days count from 9 February, when wave 1 is posted.</p>
+  <div class="card">
+    <table class="stack">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Change course if</th></tr></thead>
+      <tbody id="kpi"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Change the numbers</h2>
+  <p class="sub">Rates marked "careful" or "ambitious" belong to the case selected above. The others apply to both.</p>
+  <div class="btns"><button class="btn" id="copy" type="button">Copy a link with these numbers</button><button class="btn s" id="reset" type="button">Reset</button><span id="msg" role="status"></span></div>
+  <div class="groups" id="groups"></div>
+</section>
+</main>
+
+<footer class="w">
+  <h2>How it is calculated</h2>
+  <p><b>Campaign and radar:</b> accounts × (meeting rate − meeting rate without a kit or alert) × meetings that become qualified leads × leads that become opportunities × win rate × deal value.</p>
+  <p><b>Homepage:</b> visitors a year × demo request rate × increase × requests that become qualified leads, then the same last three steps.</p>
+  <p><b>Sales tool and battlecard:</b> opportunities a year × extra win rate × deal value. They win more of the existing pipeline and add no leads.</p>
+  <p>Results below one deal are averages: 0.2 deals means roughly a one in five chance of a deal. Kit results sent in without a meeting are not counted as qualified leads. Internal working time is not costed. Renewals are left out of all totals and appear only in the campaign's payback table.</p>
+</footer>
+
+<script>
+// Each input: [id, group, label, unit, careful, ambitious (null = same in both), min, max, step, label of source, reason, where to find the real number]
+const F = [
+ ['deal','s','Deal value, first year','€',20000,null,2000,100000,1000,'Assumed','same as the launch plan; Luminovo publishes no prices.','HubSpot, average first-year deal'],
+ ['opp','s','Qualified leads that become opportunities','%',60,67,5,100,1,'Assumed','the ambitious value is the launch plan target: 4 of 6.','HubSpot, last 12 months'],
+ ['win','s','Win rate','%',20,25,1,80,1,'Assumed','no public figure for Luminovo.','HubSpot, closed deals'],
+ ['mq','s','Meetings that become qualified leads','%',45,50,5,100,1,'Assumed','the ambitious value is the launch plan target: 6 of 12.','HubSpot, first meetings'],
+ ['base','s','Meetings without a kit or alert','%',5,null,0,50,0.5,'Assumed','what the launch plan expects from the comparison group of 20 accounts.','the comparison group, by 10 May'],
+ ['ren','s','Customers who renew after the first year','%',80,90,0,100,1,'Assumed','no public figure. Only used in the payback table, never in the totals.','HubSpot, renewals'],
+ ['over','s','Overlap between the four parts','%',20,10,0,80,1,'Assumed','one deal can be touched by several parts and should count once.','deals with more than one source in HubSpot'],
+ ['kits','c','Kits posted','',120,null,10,500,10,'Launch plan','two waves of 60.','launch plan'],
+ ['kr','c','Meetings held per kit','%',7.5,10,0,50,0.5,'Assumed','the ambitious value is the launch plan target. No one has run this format, so there is no benchmark.','HubSpot, from 26 February'],
+ ['kc','c','Campaign cost','€',4555,null,0,20000,5,'Launch plan','budget in v2, partly from published prices and partly assumed.','invoices'],
+ ['k2','c','Cost of repeating the campaign','€',1990,null,0,20000,10,'Launch plan','the v2 budget without the one-off items: board design, prototypes, legal check, German review and printer. 10% contingency included.','invoices from the first round'],
+ ['ra','r','Accounts alerted a month','',10,null,0,200,1,'Assumed','about two or three named accounts a week that sales can really call.','radar log, "act" decisions'],
+ ['rr','r','Meetings held per alerted account','%',7,10,0,50,0.5,'Assumed','a fresh reason to call should beat a cold call, by how much is unknown.','HubSpot, radar as source'],
+ ['rc','r','Radar cost a year','€',1200,null,0,20000,100,'Assumed','€100 a month for the AI subscription.','invoice'],
+ ['hv','h','Homepage visitors a month','',2000,null,100,100000,100,'Assumed','a guess for a specialised B2B site. I have not seen any traffic data.','web analytics'],
+ ['hd','h','Visitors who request a demo today','%',0.8,null,0.1,10,0.1,'Assumed','no public figure.','web analytics and HubSpot'],
+ ['hl','h','Increase in demo requests','%',5,20,0,100,1,'Assumed','relative to today. The new headline has not been tested.','buyer interviews first, see the table above'],
+ ['hq','h','Requests that become qualified leads','%',40,50,5,100,1,'Assumed','some requests are students, suppliers or too small.','HubSpot, demo requests'],
+ ['hc','h','Homepage cost','€',1500,null,0,20000,100,'Assumed','design, German review and interviews.','quotes'],
+ ['so','t','Opportunities where reps use it, a year','',100,null,0,2000,5,'Assumed','about two a week for the whole team.','HubSpot, open deals'],
+ ['sl','t','Extra win rate','pts',1,3,0,20,0.5,'Assumed','percentage points on top of the win rate. A small rise, because better proof is one reason among many.','win rate with and without the tool'],
+ ['sc','t','Sales tool cost a year','€',500,null,0,20000,100,'Assumed','AI use and a native check of the German texts.','invoice'],
+];
+const G = [['s','Used by several parts'],['c','Campaign: the RFQ kit'],['r','Market radar'],['h','Homepage message'],['t','Sales tool and battlecard']];
+
+// model:start
+function compute(v, countAll) {
+  const p = x => x / 100, base = countAll ? 0 : p(v.base), out = {};
+  const finish = (o, q) => { o.qualified = q; o.opps = q * p(v.opp); o.pipeline = o.opps * v.deal; o.deals = o.opps * p(v.win); o.revenue = o.deals * v.deal; return o; };
+  const met = (reach, rate) => reach * Math.max(0, p(rate) - base);
+  out.c = finish({ reach: v.kits, met: met(v.kits, v.kr), cost: v.kc }, met(v.kits, v.kr) * p(v.mq));
+  const ry = v.ra * 12;
+  out.r = finish({ reach: ry, met: met(ry, v.rr), cost: v.rc }, met(ry, v.rr) * p(v.mq));
+  const hy = v.hv * 12, extra = hy * p(v.hd) * p(v.hl);
+  out.h = finish({ reach: hy, met: extra, cost: v.hc }, extra * p(v.hq));
+  const d = v.so * Math.min(p(v.sl), 1 - p(v.win));
+  out.t = { reach: v.so, met: null, qualified: 0, opps: 0, pipeline: 0, deals: d, revenue: d * v.deal, cost: v.sc };
+  const keep = 1 - p(v.over), sum = k => ['c','r','h','t'].reduce((a, i) => a + out[i][k], 0);
+  out.total = { qualified: sum('qualified') * keep, pipeline: sum('pipeline') * keep, revenue: sum('revenue') * keep, cost: sum('cost') };
+  return out;
+}
+// Visitors per version for a split test (80% power, 5% significance, rule of thumb 16·p(1−p)/d²)
+function testMonths(v) { const a = v.hd / 100, d = a * v.hl / 100; return d > 0 ? 2 * 16 * a * (1 - a) / (d * d) / v.hv : Infinity; }
+// Campaign payback in three views; uses extra meetings only
+function payback(v) {
+  const rev = compute(v, false).c.revenue;
+  return [[rev, v.kc], [rev * (1 + v.ren / 100), v.kc], [rev, v.k2]].map(([a, b]) => ({ revenue: a, cost: b, net: a - b }));
+}
+// model:end
+
+const $ = id => document.getElementById(id);
+let cs = 'c', edits = {};                       // edits: key "id" (both cases) or "id.c" / "id.a"
+const key = (f, s) => f[5] === null ? f[0] : f[0] + '.' + s;
+const def = (f, s) => s === 'a' && f[5] !== null ? f[5] : f[4];
+const vals = s => Object.fromEntries(F.map(f => [f[0], edits[key(f, s)] ?? def(f, s)]));
+const num = n => n === 0 ? '0' : n < 0.05 ? '<0.1' : n < 10 ? (Math.round(n * 10) / 10).toString() : Math.round(n).toLocaleString('en-GB');
+const eur = n => '€' + (n >= 10000 ? Math.round(n / 100) * 100 : n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n)).toLocaleString('en-GB');
+const eurx = n => '€' + Math.round(n).toLocaleString('en-GB');
+
+function build() {
+  $('groups').innerHTML = G.map(([g, t]) => `<div class="card"><h3>${t}</h3>` + F.filter(f => f[1] === g).map(f => `
+    <div class="f"><div class="r"><label for="i-${f[0]}">${f[2]}${f[5] === null ? '' : ' <span class="src" data-case></span>'}</label>
+    <span class="box"><input id="i-${f[0]}" type="number" min="${f[6]}" max="${f[7]}" step="any"><span>${f[3]}</span></span></div>
+    <input type="range" id="r-${f[0]}" min="${f[6]}" max="${f[7]}" step="${f[8]}" aria-label="${f[2]}, slider">
+    <p class="src"><b>${f[9]}:</b> ${f[10]} <b>Real number:</b> ${f[11]}.</p></div>`).join('') + '</div>').join('');
+  F.forEach(f => ['i-', 'r-'].forEach(pre => $(pre + f[0]).addEventListener('input', e => {
+    let x = parseFloat(e.target.value); if (!isFinite(x)) return;
+    x = Math.min(f[7], Math.max(f[6], x)); edits[key(f, cs)] = x; draw(e.target.id);
+  })));
+  F.forEach(f => $('i-' + f[0]).addEventListener('change', () => draw()));
+}
+
+function draw(skip) {
+  const v = vals(cs), all = $('all').checked, m = compute(v, all), T = m.total;
+  $('bc').setAttribute('aria-pressed', cs === 'c'); $('ba').setAttribute('aria-pressed', cs === 'a');
+  document.querySelectorAll('[data-case]').forEach(e => e.textContent = cs === 'c' ? '(careful)' : '(ambitious)');
+  F.forEach(f => ['i-', 'r-'].forEach(pre => { if (pre + f[0] !== skip) $(pre + f[0]).value = v[f[0]]; }));
+  $('tq').textContent = num(T.qualified); $('tp').textContent = eur(T.pipeline); $('tr').textContent = eur(T.revenue); $('tc').textContent = eurx(T.cost);
+
+  const rows = [['c','Campaign','kits','meetings'],['r','Market radar','accounts alerted','meetings'],['h','Homepage message','visitors','extra demo requests'],['t','Sales tool and battlecard','open deals','']];
+  const mx = Math.max(...rows.map(r => m[r[0]].revenue), 1);
+  $('rows').innerHTML = rows.map(([k, n, u, w]) => { const o = m[k]; return `<tr><th scope="row">${n}</th>
+    <td class="n" data-l="Reach"><span>${num(o.reach)}<small>${u}</small></span></td>
+    <td class="n" data-l="Meetings or requests"><span>${o.met === null ? 'none' : num(o.met) + `<small>${!all && w === 'meetings' ? 'extra ' : ''}${w}</small>`}</span></td>
+    <td class="n" data-l="Qualified leads">${k === 't' ? 'none' : num(o.qualified)}</td><td class="n" data-l="Pipeline">${k === 't' ? 'none' : eur(o.pipeline)}</td>
+    <td class="n" data-l="Deals won">${num(o.deals)}</td>
+    <td data-l="First-year revenue"><span>${eur(o.revenue)}<div class="track"><div class="fill" style="width:${o.revenue / mx * 100}%"></div></div></span></td>
+    <td class="n" data-l="Cost">${eurx(o.cost)}</td></tr>`; }).join('');
+  $('ov').textContent = `The totals at the top are ${v.over}% lower than the sum of the rows, because one deal can be touched by more than one part.`;
+
+  // the decision always uses extra meetings only
+  const x = compute(v, false), c = x.c, pays = c.revenue >= c.cost, per = v.mq / 100 * v.opp / 100 * v.win / 100 * v.deal * v.kits;
+  const need = per > 0 ? v.base + c.cost / per * 100 : Infinity;
+  $('vt').textContent = pays ? 'Pays back in the first year on these numbers' : 'Does not pay back in the first year on these numbers';
+  $('vt').className = 'tag ' + (pays ? 'ok' : 'bad');
+  const meets = v.kits * v.kr / 100, needM = Math.ceil(need * v.kits / 100 - 1e-9);
+  $('vx').textContent = need > 100 ? 'No meeting rate would make the first round break even in year one with these inputs.' : `To break even in the first year, the kits must lead to ${needM} meetings. These inputs give ${num(meets)}.` + (pays ? '' : ' I would still start: the first step risks €1,065 and shows whether the kit is good enough to send.');
+  const sg = n => (n < 0 ? '−' : '+') + eurx(Math.abs(n));
+  $('pay').innerHTML = payback(v).map((o, k) => `<tr><th scope="row">${['First round, first year', 'First round, two years', 'Second round, first year'][k]}</th><td class="n">${eurx(o.revenue)}</td><td class="n">${eurx(o.cost)}</td><td class="n ${o.net < 0 ? 'dn' : 'up'}">${sg(o.net)}</td></tr>`).join('');
+  $('pn').textContent = `Two years assumes that ${v.ren}% of new customers renew. A second round costs less because the design, legal and review work is already paid for. It assumes ${num(v.kits)} other companies that respond in the same way. All figures are averages: this case expects ${num(c.deals)} extra deals.`;
+  $('vo').textContent = `The homepage and the sales tool should start first. Together they cost ${eurx(x.h.cost + x.t.cost)}, bring about ${eur(x.h.revenue + x.t.revenue)} here, and mostly need working time. The campaign is the part that needs the money, and it reaches companies that don't know Luminovo yet.`;
+
+  const T0 = compute(v, all).total.revenue;
+  $('top3').innerHTML = F.filter(f => !['kc','rc','hc','sc','over','base','k2','ren'].includes(f[0])).map(f => [f, compute({ ...v, [f[0]]: v[f[0]] / 2 }, all).total.revenue])
+    .sort((a, b) => a[1] - b[1]).slice(0, 4).map(([f, r]) => `<li><h3>${f[2]}</h3>${eur(T0)} would become ${eur(r)}. <span class="src">Find it in: ${f[11]}.</span></li>`).join('');
+
+  const a = compute(v, true), mo = testMonths(v), pm = v.hv * v.hd / 100;
+  const long = mo > 24 ? `about ${Math.round(mo / 12).toLocaleString('en-GB')} years` : `about ${Math.max(1, Math.round(mo))} months`;
+  const K = [
+    ['Meetings held from kits', num(v.kits / 2 * v.kr / 100) + ' of ' + num(v.kits / 2) + ' kits', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' kits', 'Fewer than 3 by 26 February: wave 2 is not ordered'],
+    ['Opportunities from kits', num(a.c.opps / 4), num(a.c.opps), 'No more meetings per account than in the comparison group by 10 May: don\'t repeat it'],
+    ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts'],
+    ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. A split test would need ${long} to prove this increase` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again'],
+    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Reps open it once and stop: ask why before adding anything'],
+  ];
+  $('kpi').innerHTML = K.map(k => `<tr><th scope="row">${k[0]}</th><td data-l="Day 30">${k[1]}</td><td data-l="Day 90">${k[2]}</td><td data-l="Change course if">${k[3]}</td></tr>`).join('');
+}
+
+function link() { const q = new URLSearchParams({ case: cs, ...edits }); if ($('all').checked) q.set('all', 1); return location.href.split('#')[0] + '#' + q; }
+function load() {
+  const q = new URLSearchParams(location.hash.slice(1)); if (q.get('case') === 'a') cs = 'a'; $('all').checked = q.has('all');
+  F.forEach(f => ['c', 'a'].forEach(s => { const k = key(f, s), x = parseFloat(q.get(k)); if (isFinite(x)) edits[k] = Math.min(f[7], Math.max(f[6], x)); }));
+}
+$('bc').onclick = () => { cs = 'c'; draw(); }; $('ba').onclick = () => { cs = 'a'; draw(); };
+$('all').onchange = () => draw();
+$('reset').onclick = () => { edits = {}; $('all').checked = false; history.replaceState(null, '', location.href.split('#')[0]); draw(); $('msg').textContent = 'Back to my numbers.'; };
+$('copy').onclick = async () => { const u = link(); history.replaceState(null, '', u); try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied.'; } catch (e) { $('msg').textContent = 'The link is now in the address bar.'; } };
+build(); load(); draw();
+</script>
+</body>
+</html>
