@@ -142,10 +142,10 @@
   <div class="two">
     <div class="card">
       <span id="nt" class="tag"></span>
-      <p class="verdict">The sales tool. It needs better customer proof.</p>
+      <p class="verdict">The sales tool, to pay for two new customer cases.</p>
       <p id="nx"></p>
       <table class="pay">
-        <thead><tr><th scope="col">Extra win rate</th><th scope="col" class="n">First-year revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
+        <thead><tr><th scope="col">Effect of the new cases</th><th scope="col" class="n">Extra revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
         <tbody id="npay"></tbody>
       </table>
       <p class="note" id="nh"></p>
@@ -156,12 +156,20 @@
         <li><b>€500</b><span>Setting up and testing a HubSpot field that records in which deals the tool was used.</span></li>
         <li><b>€1,000</b><span>Reserve.</span></li>
       </ol>
-      <p style="margin-top:16px"><b>Stop if</b> reps have used it in fewer than 13 open deals after 90 days. The plan expects <span id="nq"></span>. The 90 days start when the HubSpot field works. If I stop, no further customer case is started and the reserve stays unspent. This shows whether reps use the tool; 90 days is too short to show whether it wins deals.</p>
+      <h3 style="margin-top:24px">What would make me stop</h3>
+      <ol class="steps" style="margin-top:8px">
+        <li><b>Day 60</b><span>No customer has agreed in writing to publish a payback number.</span></li>
+        <li><b>Day 90</b><span>Reps have used the tool in fewer than <span id="nf"></span> open deals. The plan expects <span id="nq"></span>.</span></li>
+      </ol>
+      <p class="note">Either one is enough, and the rest of the money stays unspent. The days start when the HubSpot field works. Whether the cases win deals takes longer than 90 days to see.</p>
     </div>
     <div class="card">
       <h3>Which number to check first</h3>
       <p class="note" style="margin:4px 0 16px">What happens to the total first-year revenue if one input is only half of what is set here.</p>
       <ul class="top3" id="top3"></ul>
+      <h3 style="margin-top:24px">How small can a deal be?</h3>
+      <p class="note" style="margin:4px 0 8px">Each part covers its cost in the first year if an average deal brings at least this much.</p>
+      <table class="pay"><tbody id="mind"></tbody></table>
     </div>
   </div>
 </section>
@@ -237,16 +245,17 @@ const F = [
  ['k2','c','Cost of repeating the campaign','€',1210,null,0,20000,10,'Campaign plan','the same budget without the legal check, the German check and new cards. The 54 cards left over are enough. 10% contingency included.','invoices from the first round'],
  ['hf','c','Hours per folder','h',1,null,0,20,0.5,'Assumed','to prepare and check one folder. Shown next to the cost, never added to it.','timing the first ten folders'],
  ['ht','c','Hours per test','h',12,null,0,60,1,'Assumed','two hours with the customer, plus the agreement, the first parts list, the calculation and follow-up. Also shown separately.','the rehearsal in January'],
- ['ra','r','Accounts alerted a month','',10,null,0,200,1,'Assumed','about two or three named accounts a week that sales can really call.','radar log, "act" decisions'],
+ ['ra','r','Accounts alerted a month','',10,null,0,200,1,'Assumed','about two or three a week that sales can really call, by name or from a CRM list. The first seven runs named only two companies.','radar log, "act" decisions'],
  ['rr','r','Meetings held per alerted account','%',7,10,0,50,0.5,'Assumed','a fresh reason to call should beat a cold call, by how much is unknown.','HubSpot, radar as source'],
  ['rc','r','Radar cost a year','€',1200,null,0,20000,100,'Assumed','€100 a month for the AI subscription.','invoice'],
- ['hv','h','Homepage visitors a month','',2000,null,100,100000,100,'Assumed','a guess for a specialised B2B site. I have not seen any traffic data.','web analytics'],
- ['hd','h','Visitors who request a demo today','%',0.8,null,0.1,10,0.1,'Assumed','no public figure.','web analytics and HubSpot'],
+ ['hv','h','Homepage visitors a month','',2000,null,100,100000,100,'Assumed','a guess for a specialised B2B site. I have not seen any traffic data.','HubSpot traffic reports or your web analytics'],
+ ['hd','h','Visitors who request a demo today','%',0.8,null,0.1,10,0.1,'Assumed','no public figure.','HubSpot, demo requests divided by visitors'],
  ['hl','h','Increase in demo requests','%',5,20,0,100,1,'Assumed','relative to today. The new headline has not been tested.','buyer interviews first, see the table above'],
  ['hq','h','Requests that become qualified leads','%',40,50,5,100,1,'Assumed','some requests are students, suppliers or too small.','HubSpot, demo requests'],
  ['hc','h','Homepage cost','€',1500,null,0,20000,100,'Assumed','design, German review and interviews.','quotes'],
  ['so','t','Opportunities where reps use it, a year','',100,null,0,2000,5,'Assumed','about two a week for the whole team.','HubSpot, open deals'],
- ['sl','t','Extra win rate','pts',1,3,0,20,0.5,'Assumed','percentage points on top of the win rate. A small rise, because better proof is one reason among many.','win rate with and without the tool'],
+ ['sl','t','Extra win rate','pts',1,3,0,20,0.5,'Assumed','percentage points on top of the win rate. A small rise, because better proof is one reason among many.','won deals where the rep says that a customer story helped. One point is too small to see in the win rate itself'],
+ ['nc','t','Extra win rate from the two new customer cases','pts',0.5,1,0,20,0.1,'Assumed','comes on top of the line above. Only used for the next €5,000, never in the totals. No one has measured it.','won deals where the rep says that one of the new cases helped'],
  ['sc','t','Sales tool cost a year','€',500,null,0,20000,100,'Assumed','AI use and a native check of the German texts.','invoice'],
 ];
 const G = [['s','Used by several parts'],['c','Campaign: the open position'],['r','Market radar'],['h','Homepage message'],['t','Sales tool and battlecard']];
@@ -275,6 +284,15 @@ function payback(v) {
   const rev = compute(v, false).c.revenue;
   return [[rev, v.kc], [rev * (1 + v.ren / 100), v.kc], [rev, v.k2]].map(([a, b]) => ({ revenue: a, cost: b, net: a - b }));
 }
+// The next €5,000: only what the two new cases add. The tool's yearly cost is already in the first table.
+function nextMoney(v) {
+  const cost = Math.max(0, 5000 - v.sc), gain = x => v.so * Math.min(x, Math.max(0, 100 - v.win - v.sl)) / 100 * v.deal;
+  return { cost, rows: [v.nc, v.nc / 2, 0].map(x => ({ revenue: gain(x), net: gain(x) - cost })), breakEven: v.so * v.deal > 0 ? cost / (v.so * v.deal) * 100 : Infinity };
+}
+// Chance that fewer than 2 of the first 30 folders lead to a test, which stops the campaign
+function stopChance(v) { const n = Math.min(30, v.kits), q = v.kr / 100; return (1 - q) ** n + n * q * (1 - q) ** (n - 1); }
+// Smallest first-year deal value at which a part covers its cost
+const minDeal = (cost, deals) => deals > 0 ? cost / deals : Infinity;
 // model:end
 
 const $ = id => document.getElementById(id);
@@ -284,7 +302,7 @@ const def = (f, s) => s === 'a' && f[5] !== null ? f[5] : f[4];
 const vals = s => Object.fromEntries(F.map(f => [f[0], edits[key(f, s)] ?? def(f, s)]));
 const num = n => n === 0 ? '0' : n < 0.05 ? '<0.1' : n < 10 ? (Math.round(n * 10) / 10).toString() : Math.round(n).toLocaleString('en-GB');
 const eur = n => '€' + (n >= 10000 ? Math.round(n / 100) * 100 : n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n)).toLocaleString('en-GB');
-const num2 = n => (Math.round(n * 100) / 100).toString();
+const num2 = n => (Math.round(n * 100 + 1e-6) / 100).toString();
 const eurx = n => '€' + Math.round(n).toLocaleString('en-GB');
 
 function build() {
@@ -316,7 +334,7 @@ function draw(skip) {
     <td class="n" data-l="Deals won">${num(o.deals)}</td>
     <td data-l="First-year revenue"><span>${eur(o.revenue)}<div class="track"><div class="fill" style="width:${o.revenue / mx * 100}%"></div></div></span></td>
     <td class="n" data-l="Cost">${eurx(o.cost)}</td></tr>`; }).join('');
-  $('ov').textContent = `The totals at the top are ${v.over}% lower than the sum of the rows, because one deal can be touched by more than one part.`;
+  $('ov').textContent = `Leads, pipeline and revenue at the top are ${v.over}% lower than the sum of the rows, because one deal can be touched by more than one part.` + (v.kits > 30 && stopChance(v) > 0.5 ? ` The campaign row assumes that all ${num(v.kits)} folders go out. In this case there is a ${Math.round(stopChance(v) * 100)}% chance that it stops after the first 30.` : '');
 
   // the decision always uses extra meetings only
   const x = compute(v, false), c = x.c, pays = c.revenue >= c.cost, per = v.cq / 100 * v.opp / 100 * v.win / 100 * v.deal;
@@ -329,26 +347,30 @@ function draw(skip) {
   $('pay').innerHTML = payback(v).map((o, k) => `<tr><th scope="row">${['First round, first year', 'First round, two years', 'Second round, first year'][k]}</th><td class="n">${eurx(o.revenue)}</td><td class="n">${eurx(o.cost)}</td><td class="n ${o.net < 0 ? 'dn' : 'up'}">${sg(o.net)}</td></tr>`).join('');
   $('pn').textContent = `Two years assumes that ${v.ren}% of new customers renew. A second round costs less because the legal and German checks and the cards are already paid for. It assumes ${num(v.kits)} other companies with an open job that respond in the same way. All figures are averages: this case expects ${num(c.deals)} extra deals.`;
 
-  const t = x.t.revenue, NEXT = 5000, breakEven = v.so * v.deal > 0 ? NEXT / (v.so * v.deal) * 100 : Infinity, extra = breakEven * (NEXT - v.sc) / NEXT;
-  $('nt').textContent = t >= NEXT ? 'Pays back in the first year on these numbers' : 'Does not pay back in the first year on these numbers';
-  $('nt').className = 'tag ' + (t >= NEXT ? 'ok' : 'bad');
-  $('nx').textContent = `It helps with deals that are already open, so one extra win counts. To cover €5,000, the win rate has to rise by ${isFinite(breakEven) ? num2(breakEven) : 'more than 100'} points; this case assumes ${num(v.sl)}. The tool brings no new leads. That is the campaign's job.`;
-  $('npay').innerHTML = [['As set here', t], ['Half of that', t / 2], ['No effect', 0]].map(([n, q]) => `<tr><th scope="row">${n}</th><td class="n">${eurx(q)}</td><td class="n">${eurx(NEXT)}</td><td class="n ${q < NEXT ? 'dn' : 'up'}">${sg(q - NEXT)}</td></tr>`).join('');
-  $('nh').textContent = (x.h.revenue > t ? `The homepage brings more on these inputs (${eur(x.h.revenue)}), but its result depends on traffic and demo rates I can't see. ` : `The homepage comes next with ${eur(x.h.revenue)}. `) + `The first table already assumes this rise in the win rate for ${eurx(v.sc)} a year. The other ${eurx(Math.max(0, NEXT - v.sc))}, mainly the customer cases, must add ${isFinite(extra) ? num2(Math.max(0, extra)) : 'more than 100'} points to pay for itself. I can't prove that yet.`;
+  const N = nextMoney(v), ok = N.rows[0].net >= 0, floor = Math.max(1, Math.ceil(v.so / 8)), mo = testMonths(v), pm = v.hv * v.hd / 100;
+  $('nt').textContent = ok ? 'Pays back in the first year on these numbers' : 'Does not pay back in the first year on these numbers';
+  $('nt').className = 'tag ' + (ok ? 'ok' : 'bad');
+  $('nx').textContent = `The tool exists. What it lacks is proof: none of the 32 published cases says how fast a customer got the money back. To pay for themselves, the new cases must raise the win rate by ${isFinite(N.breakEven) ? num2(N.breakEven) : 'more than 100'} points, on top of the first table. This case assumes ${num2(v.nc)}, which is my guess.`;
+  $('npay').innerHTML = N.rows.map((o, k) => `<tr><th scope="row">${['As set here', 'Half of that', 'No effect'][k]}</th><td class="n">${eurx(o.revenue)}</td><td class="n">${eurx(N.cost)}</td><td class="n ${o.net < 0 ? 'dn' : 'up'}">${sg(o.net)}</td></tr>`).join('');
+  const more = v.hc > 0 && N.cost > 0 && x.h.revenue / v.hc > N.rows[0].revenue / N.cost;
+  $('nh').innerHTML = `The cost is ${eurx(N.cost)} here, because the tool's ${eurx(v.sc)} a year is already in the first table.<br><br><b>Why not the homepage?</b> ` + (more ? `On paper it returns more per euro: ${eur(x.h.revenue)} for ${eurx(v.hc)}. I still choose the tool. The homepage result depends on traffic I can't see` + (mo > 24 ? `, and with about ${num(pm)} demo requests a month we couldn't tell whether the new headline worked.` : '.') : `On these numbers it returns less per euro: ${eur(x.h.revenue)} for ${eurx(v.hc)}.`);
+  $('mind').innerHTML = [['Sales tool as it is', v.sc, x.t.deals], ['Homepage', v.hc, x.h.deals], ['New customer cases', N.cost, v.deal > 0 ? N.rows[0].revenue / v.deal : 0], ['Market radar', v.rc, x.r.deals], ['Campaign', v.kc, x.c.deals]].map(([n, k, d]) => [n, minDeal(k, d)]).sort((a, b) => a[1] - b[1]).map(([n, d]) => `<tr><th scope="row">${n}</th><td class="n">${isFinite(d) ? eur(d) : 'never'}</td></tr>`).join('');
+  $('nf').textContent = floor;
   $('nq').textContent = num(v.so / 4);
 
   const T0 = compute(v, all).total.revenue;
-  $('top3').innerHTML = F.filter(f => !['kc','rc','hc','sc','over','base','k2','ren','cb','hf','ht'].includes(f[0])).map(f => [f, compute({ ...v, [f[0]]: v[f[0]] / 2 }, all).total.revenue])
+  $('top3').innerHTML = F.filter(f => !['kc','rc','hc','sc','over','base','k2','ren','cb','hf','ht','nc'].includes(f[0])).map(f => [f, compute({ ...v, [f[0]]: v[f[0]] / 2 }, all).total.revenue])
     .sort((a, b) => a[1] - b[1]).slice(0, 4).map(([f, r]) => `<li><h3>${f[2]}</h3>${eur(T0)} would become ${eur(r)}. <span class="src">Find it in: ${f[11]}.</span></li>`).join('');
 
-  const a = compute(v, true), mo = testMonths(v), pm = v.hv * v.hd / 100;
+  const a = compute(v, true);
   const split = mo > 24 ? 'The site has too few demo requests for a split test' : `A split test would need about ${Math.max(1, Math.round(mo))} months to prove this increase`;
   const K = [
     ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 by 5 March: no more folders go out', 'HubSpot: one record per folder, with its code and the answer'],
-    ['Opportunities from tests', 'Too early', num(a.c.opps), 'Tests happen but no deal opens: ask these companies what was missing', 'HubSpot: deals with a folder code. Granola: notes from each test'],
-    ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts', 'GitLab: the radar\'s run logs. HubSpot: meetings with the radar as source'],
+    ['Opportunities from tests', 'Too early', num(a.c.opps) + ' in the end, counted from 31 May', 'Tests happen but no deal opens: ask these companies what was missing', 'HubSpot: deals with a folder code. Granola: notes from each test'],
+    ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts', 'GitLab: the radar\'s run logs. HubSpot: calls and meetings with the radar as source'],
     ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. ${split}` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again', 'Granola: notes from the ten interviews. HubSpot: demo requests a month'],
-    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Fewer than 13 by day 90: stop spending on it and ask reps why', 'HubSpot: a new deal field that the rep ticks after using it'],
+    ['New customer cases', 'Five customers asked', 'Two agreed in writing', 'No customer has agreed by day 60: stop spending on it', 'HubSpot: a note on each customer asked, with the answer'],
+    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), `Fewer than ${floor} by day 90: stop spending on it and ask reps why`, 'HubSpot: a new deal field that the rep ticks after using it'],
   ];
   $('kpi').innerHTML = K.map(k => `<tr><th scope="row">${k[0]}</th><td data-l="Day 30">${k[1]}</td><td data-l="Day 90">${k[2]}</td><td data-l="Measure in">${k[4]}</td><td data-l="Change course if">${k[3]}</td></tr>`).join('');
 }
@@ -362,6 +384,7 @@ $('bc').onclick = () => { cs = 'c'; draw(); }; $('ba').onclick = () => { cs = 'a
 $('all').onchange = () => draw();
 $('reset').onclick = () => { edits = {}; $('all').checked = false; history.replaceState(null, '', location.href.split('#')[0]); draw(); $('msg').textContent = 'Back to my numbers.'; };
 $('copy').onclick = async () => { const u = link(); history.replaceState(null, '', u); try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied.'; } catch (e) { $('msg').textContent = 'The link is now in the address bar.'; } };
+window.onhashchange = () => { edits = {}; cs = 'c'; load(); draw(); };   // a copied link pasted into an open tab
 build(); load(); draw();
 </script>
 </body>
