@@ -191,7 +191,7 @@
       <h3>The money is released in three steps</h3>
       <ol class="steps">
         <li><b>€1,485</b><span>Legal check, native German check and the cards. No folder goes out unless the rehearsal of the test (18 to 22 January) shows that the customer’s part takes no more than two hours.</span></li>
-        <li><b>€2,189</b><span>Spent in total with the first 30 folders and their reminders, 2 and 16 February. Stop here if fewer than 2 tests are booked by 5 March.</span></li>
+        <li><b>€2,189</b><span>Spent in total with the first 30 folders and their reminders, 2 and 16 February. Stop here if fewer than 2 tests with qualified leads are booked by 5 March.</span></li>
         <li><b>€2,693</b><span>Total with the second batch of 16, sent as new job ads appear until 30 April. Final count on 31 May.</span></li>
       </ol>
     </div>
@@ -289,8 +289,8 @@ function nextMoney(v) {
   const cost = Math.max(0, 5000 - v.sc), gain = x => v.so * Math.min(x, Math.max(0, 100 - v.win - v.sl)) / 100 * v.deal;
   return { cost, rows: [v.nc, v.nc / 2, 0].map(x => ({ revenue: gain(x), net: gain(x) - cost })), breakEven: v.so * v.deal > 0 ? cost / (v.so * v.deal) * 100 : Infinity };
 }
-// Chance that fewer than 2 of the first 30 folders lead to a test, which stops the campaign
-function stopChance(v) { const n = Math.min(30, v.kits), q = v.kr / 100; return (1 - q) ** n + n * q * (1 - q) ** (n - 1); }
+// Chance that fewer than 2 of the first 30 folders lead to a test with a qualified lead, which stops the campaign
+function stopChance(v) { const n = Math.min(30, v.kits), q = v.kr * v.cq / 1e4; return (1 - q) ** n + n * q * (1 - q) ** (n - 1); }
 // Smallest first-year deal value at which a part covers its cost
 const minDeal = (cost, deals) => deals > 0 ? cost / deals : Infinity;
 // model:end
@@ -365,7 +365,7 @@ function draw(skip) {
   const a = compute(v, true);
   const split = mo > 24 ? 'The site has too few demo requests for a split test' : `A split test would need about ${Math.max(1, Math.round(mo))} months to prove this increase`;
   const K = [
-    ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 by 5 March: no more folders go out', 'HubSpot: one record per folder, with its code and the answer'],
+    ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 with qualified leads by 5 March: no more folders go out', 'HubSpot: one record per folder, with its code and the answer'],
     ['Opportunities from tests', 'Too early', num(a.c.opps) + ' in the end, counted from 31 May', 'Tests happen but no deal opens: ask these companies what was missing', 'HubSpot: deals with a folder code. Granola: notes from each test'],
     ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts', 'GitLab: the radar\'s run logs. HubSpot: calls and meetings with the radar as source'],
     ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. ${split}` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again', 'Granola: notes from the ten interviews. HubSpot: demo requests a month'],
