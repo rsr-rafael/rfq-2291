@@ -86,12 +86,13 @@
   .btn:hover { filter:brightness(1.35); }
   .btn.s { background:#1e050014; color:var(--ink); }
   footer.w { padding-top:44px; padding-bottom:64px; color:var(--ink2); }
+  summary { cursor:pointer; } summary h2 { display:inline; }
   footer p { max-width:80ch; margin-top:10px; }
   @media (max-width:900px) { .hero .mark { display:none; } .two { grid-template-columns:1fr; } .groups { columns:1; } .bar .w { grid-template-columns:1fr; gap:10px; } }
   @media (max-width:980px) {
     .stack thead { display:none; } .stack tr { display:block; padding:14px 0; border-bottom:1px solid var(--line2); } .stack tr:last-child { border:0; }
     .stack td,.stack tbody th,#rows td:nth-child(7) { padding-left:0; display:flex; justify-content:space-between; gap:16px; border:0; padding:3px 0; text-align:right; white-space:normal; }
-    .stack tbody th { display:block; text-align:left; } .stack td::before { content:attr(data-l); color:var(--ink3); text-align:left; } .stack .track { display:none; }
+    .stack tbody th { display:block; text-align:left; } .stack td::before { content:attr(data-l); color:var(--ink3); text-align:left; flex:none; } .stack .track { display:none; }
   }
   @media (max-width:560px) {
     .w { padding:0 16px; } .card { padding:18px; }
@@ -151,7 +152,7 @@
       <h3 style="margin-top:24px">What the money buys <span class="src">(all amounts assumed)</span></h3>
       <ol class="steps" style="margin-top:8px">
         <li><b>€3,000</b><span>Producing two new customer cases with a measured payback time, one OEM and one EMS, interviewed by video. A medical device maker comes first if one agrees. Customers are not paid. Work starts only once the customer agrees in writing to publish a number.</span></li>
-        <li><b>€500</b><span>AI use for a year and a native check of the German texts. This is the €500 in the first table on this page.</span></li>
+        <li><b>€500</b><span>AI use for a year and a native check of the German texts. It is the same €500 as in the first table.</span></li>
         <li><b>€500</b><span>Setting up and testing a HubSpot field that records in which deals the tool was used.</span></li>
         <li><b>€1,000</b><span>Reserve.</span></li>
       </ol>
@@ -191,10 +192,10 @@
 
 <section>
   <h2>What to look at after 30 and 90 days</h2>
-  <p class="sub">Revenue takes longer than 90 days to show, so these are earlier signs. The numbers follow the inputs. Campaign days count from 2 February, when the first folders are posted.</p>
+  <p class="sub">Revenue takes longer than 90 days to show, so these are earlier signs. Campaign days count from 2 February, when the first folders are posted.</p>
   <div class="card">
     <table class="stack">
-      <thead><tr><th scope="col">Measure</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Change course if</th></tr></thead>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Where to measure it</th><th scope="col">Change course if</th></tr></thead>
       <tbody id="kpi"></tbody>
     </table>
   </div>
@@ -209,12 +210,13 @@
 </main>
 
 <footer class="w">
-  <h2>How it is calculated</h2>
+  <details><summary><h2>How it is calculated</h2></summary>
   <p><b>Campaign:</b> folders × (tests per folder − tests without a folder) × tests that are qualified leads × leads that become opportunities × win rate × deal value.</p>
   <p><b>Radar:</b> accounts × (meeting rate − meeting rate without an alert) × meetings that become qualified leads, then the same last three steps.</p>
   <p><b>Homepage:</b> visitors a year × demo request rate × increase × requests that become qualified leads, then the same last three steps.</p>
   <p><b>Sales tool and battlecard:</b> opportunities a year × extra win rate × deal value. They win more of the existing pipeline and add no leads.</p>
   <p>Results below one deal are averages: 0.2 deals means roughly a one in five chance of a deal. Every part is counted as if it worked from the first day of the year, so a later start brings less. Internal working time is not costed. Renewals are left out of all totals and appear only in the campaign's payback table.</p>
+  </details>
 </footer>
 
 <script>
@@ -340,15 +342,15 @@ function draw(skip) {
     .sort((a, b) => a[1] - b[1]).slice(0, 4).map(([f, r]) => `<li><h3>${f[2]}</h3>${eur(T0)} would become ${eur(r)}. <span class="src">Find it in: ${f[11]}.</span></li>`).join('');
 
   const a = compute(v, true), mo = testMonths(v), pm = v.hv * v.hd / 100;
-  const long = mo > 24 ? `about ${Math.round(mo / 12).toLocaleString('en-GB')} years` : `about ${Math.max(1, Math.round(mo))} months`;
+  const split = mo > 24 ? 'The site has too few demo requests for a split test' : `A split test would need about ${Math.max(1, Math.round(mo))} months to prove this increase`;
   const K = [
-    ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 by 5 March: no more folders go out'],
-    ['Opportunities from tests', 'Too early', num(a.c.opps), 'Tests happen but no deal opens: ask these companies what was missing'],
-    ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts'],
-    ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. A split test would need ${long} to prove this increase` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again'],
-    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Fewer than 13 by day 90: stop spending on it and ask reps why'],
+    ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 by 5 March: no more folders go out', 'HubSpot: one record per folder, with its code and the answer'],
+    ['Opportunities from tests', 'Too early', num(a.c.opps), 'Tests happen but no deal opens: ask these companies what was missing', 'HubSpot: deals with a folder code. Granola: notes from each test'],
+    ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts', 'GitLab: the radar\'s run logs. HubSpot: meetings with the radar as source'],
+    ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. ${split}` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again', 'Granola: notes from the ten interviews. HubSpot: demo requests a month'],
+    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Fewer than 13 by day 90: stop spending on it and ask reps why', 'HubSpot: a new deal field that the rep ticks after using it'],
   ];
-  $('kpi').innerHTML = K.map(k => `<tr><th scope="row">${k[0]}</th><td data-l="Day 30">${k[1]}</td><td data-l="Day 90">${k[2]}</td><td data-l="Change course if">${k[3]}</td></tr>`).join('');
+  $('kpi').innerHTML = K.map(k => `<tr><th scope="row">${k[0]}</th><td data-l="Day 30">${k[1]}</td><td data-l="Day 90">${k[2]}</td><td data-l="Measure in">${k[4]}</td><td data-l="Change course if">${k[3]}</td></tr>`).join('');
 }
 
 function link() { const q = new URLSearchParams({ case: cs, ...edits }); if ($('all').checked) q.set('all', 1); return location.href.split('#')[0] + '#' + q; }
