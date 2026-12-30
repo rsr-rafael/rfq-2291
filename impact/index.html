@@ -131,29 +131,31 @@
       <thead><tr><th scope="col">Part</th><th scope="col" class="n">Reach</th><th scope="col" class="n">Meetings or requests</th><th scope="col" class="n">Qualified leads</th><th scope="col" class="n">Pipeline</th><th scope="col" class="n">Deals won</th><th scope="col">First-year revenue</th><th scope="col" class="n">Cost</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <label class="check"><input type="checkbox" id="all"><span>Count every meeting, including those that sales calls would have won without a kit or an alert. This is how the launch plan counts: its pipeline target of about €80,000 is the campaign row in the ambitious case.</span></label>
+    <label class="check"><input type="checkbox" id="all"><span>Count every radar meeting, including those that sales calls would have won without an alert.</span></label>
     <p class="note" id="ov"></p>
   </div>
 </section>
 
 <section>
-  <h2>Where the €5,000 goes</h2>
+  <h2>Which idea gets the next €5,000?</h2>
   <div class="two">
     <div class="card">
-      <span id="vt" class="tag"></span>
-      <p class="verdict">Put it into the campaign, but release it in three steps.</p>
-      <p id="vx"></p>
+      <span id="nt" class="tag"></span>
+      <p class="verdict">The sales tool. It needs better customer proof.</p>
+      <p id="nx"></p>
       <table class="pay">
-        <thead><tr><th scope="col">Payback</th><th scope="col" class="n">Extra revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
-        <tbody id="pay"></tbody>
+        <thead><tr><th scope="col">Extra win rate</th><th scope="col" class="n">First-year revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
+        <tbody id="npay"></tbody>
       </table>
-      <p class="note" id="pn"></p>
-      <ol class="steps">
-        <li><b>€1,065</b><span>Freelancer and six prototypes. Next payment only if Luminovo's software catches at least two of the three problems in the blind run (18 to 22 January).</span></li>
-        <li><b>€3,400</b><span>Spent in total by the end of wave 1, about. Stop here if fewer than 3 meetings are held by 26 February.</span></li>
-        <li><b>€4,555</b><span>Total with wave 2. By 10 May, compare the kit accounts with the accounts that only got a call. If the kits brought no more meetings, don't repeat it.</span></li>
+      <p class="note" id="nh"></p>
+      <h3 style="margin-top:24px">What the money buys <span class="src">(all amounts assumed)</span></h3>
+      <ol class="steps" style="margin-top:8px">
+        <li><b>€3,000</b><span>Producing two new customer cases with a measured payback time, one OEM and one EMS, interviewed by video. A medical device maker comes first if one agrees. Customers are not paid. Work starts only once the customer agrees in writing to publish a number.</span></li>
+        <li><b>€500</b><span>AI use for a year and a native check of the German texts. This is the €500 in the first table on this page.</span></li>
+        <li><b>€500</b><span>Setting up and testing a HubSpot field that records in which deals the tool was used.</span></li>
+        <li><b>€1,000</b><span>Reserve.</span></li>
       </ol>
-      <p class="note" id="vo"></p>
+      <p style="margin-top:16px"><b>Stop if</b> reps have used it in fewer than 13 open deals after 90 days. The plan expects <span id="nq"></span>. The 90 days start when the HubSpot field works. If I stop, no further customer case is started and the reserve stays unspent. This shows whether reps use the tool; 90 days is too short to show whether it wins deals.</p>
     </div>
     <div class="card">
       <h3>Which number to check first</h3>
@@ -164,8 +166,32 @@
 </section>
 
 <section>
+  <h2>Does the campaign pay back?</h2>
+  <p class="sub">The campaign has its own budget and is not part of the €5,000 above.</p>
+  <div class="two">
+    <div class="card">
+      <span id="vt" class="tag"></span>
+      <p id="vx" style="margin-top:12px"></p>
+      <table class="pay">
+        <thead><tr><th scope="col">Payback</th><th scope="col" class="n">Extra revenue</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Result</th></tr></thead>
+        <tbody id="pay"></tbody>
+      </table>
+      <p class="note" id="pn"></p>
+    </div>
+    <div class="card">
+      <h3>The money is released in three steps</h3>
+      <ol class="steps">
+        <li><b>€1,485</b><span>Legal check, native German check and the cards. No folder goes out unless the rehearsal of the test (18 to 22 January) shows that the customer’s part takes no more than two hours.</span></li>
+        <li><b>€2,189</b><span>Spent in total with the first 30 folders and their reminders, 2 and 16 February. Stop here if fewer than 2 tests are booked by 5 March.</span></li>
+        <li><b>€2,693</b><span>Total with the second batch of 16, sent as new job ads appear until 30 April. Final count on 31 May.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>What to look at after 30 and 90 days</h2>
-  <p class="sub">Revenue takes longer than 90 days to show, so these are earlier signs. The numbers follow the inputs. Campaign days count from 9 February, when wave 1 is posted.</p>
+  <p class="sub">Revenue takes longer than 90 days to show, so these are earlier signs. The numbers follow the inputs. Campaign days count from 2 February, when the first folders are posted.</p>
   <div class="card">
     <table class="stack">
       <thead><tr><th scope="col">Measure</th><th scope="col">Day 30</th><th scope="col">Day 90</th><th scope="col">Change course if</th></tr></thead>
@@ -184,26 +210,31 @@
 
 <footer class="w">
   <h2>How it is calculated</h2>
-  <p><b>Campaign and radar:</b> accounts × (meeting rate − meeting rate without a kit or alert) × meetings that become qualified leads × leads that become opportunities × win rate × deal value.</p>
+  <p><b>Campaign:</b> folders × (tests per folder − tests without a folder) × tests that are qualified leads × leads that become opportunities × win rate × deal value.</p>
+  <p><b>Radar:</b> accounts × (meeting rate − meeting rate without an alert) × meetings that become qualified leads, then the same last three steps.</p>
   <p><b>Homepage:</b> visitors a year × demo request rate × increase × requests that become qualified leads, then the same last three steps.</p>
   <p><b>Sales tool and battlecard:</b> opportunities a year × extra win rate × deal value. They win more of the existing pipeline and add no leads.</p>
-  <p>Results below one deal are averages: 0.2 deals means roughly a one in five chance of a deal. Kit results sent in without a meeting are not counted as qualified leads. Internal working time is not costed. Renewals are left out of all totals and appear only in the campaign's payback table.</p>
+  <p>Results below one deal are averages: 0.2 deals means roughly a one in five chance of a deal. Every part is counted as if it worked from the first day of the year, so a later start brings less. Internal working time is not costed. Renewals are left out of all totals and appear only in the campaign's payback table.</p>
 </footer>
 
 <script>
 // Each input: [id, group, label, unit, careful, ambitious (null = same in both), min, max, step, label of source, reason, where to find the real number]
 const F = [
  ['deal','s','Deal value, first year','€',20000,null,2000,100000,1000,'Assumed','same as the launch plan; Luminovo publishes no prices.','HubSpot, average first-year deal'],
- ['opp','s','Qualified leads that become opportunities','%',60,67,5,100,1,'Assumed','the ambitious value is the launch plan target: 4 of 6.','HubSpot, last 12 months'],
+ ['opp','s','Qualified leads that become opportunities','%',60,67,5,100,1,'Assumed','no public figure for Luminovo. The campaign plan rounds the result to 1 and 2 opportunities.','HubSpot, last 12 months'],
  ['win','s','Win rate','%',20,25,1,80,1,'Assumed','no public figure for Luminovo.','HubSpot, closed deals'],
- ['mq','s','Meetings that become qualified leads','%',45,50,5,100,1,'Assumed','the ambitious value is the launch plan target: 6 of 12.','HubSpot, first meetings'],
- ['base','s','Meetings without a kit or alert','%',5,null,0,50,0.5,'Assumed','what the launch plan expects from the comparison group of 20 accounts.','the comparison group, by 10 May'],
+ ['mq','s','Meetings that become qualified leads','%',45,50,5,100,1,'Assumed','used for the radar. About half of first meetings turn out not to fit or have no need now.','HubSpot, first meetings'],
+ ['base','s','Meetings without an alert','%',5,null,0,50,0.5,'Assumed','what ordinary sales calls to the same accounts would bring.','HubSpot, meetings from cold outreach'],
  ['ren','s','Customers who renew after the first year','%',80,90,0,100,1,'Assumed','no public figure. Only used in the payback table, never in the totals.','HubSpot, renewals'],
  ['over','s','Overlap between the four parts','%',20,10,0,80,1,'Assumed','one deal can be touched by several parts and should count once.','deals with more than one source in HubSpot'],
- ['kits','c','Kits posted','',120,null,10,500,10,'Launch plan','two waves of 60.','launch plan'],
- ['kr','c','Meetings held per kit','%',7.5,10,0,50,0.5,'Assumed','the ambitious value is the launch plan target. No one has run this format, so there is no benchmark.','HubSpot, from 26 February'],
- ['kc','c','Campaign cost','€',4555,null,0,20000,5,'Launch plan','budget in v2, partly from published prices and partly assumed.','invoices'],
- ['k2','c','Cost of repeating the campaign','€',1990,null,0,20000,10,'Launch plan','the v2 budget without the one-off items: board design, prototypes, legal check, German review and printer. 10% contingency included.','invoices from the first round'],
+ ['kits','c','Folders posted','',46,null,10,500,1,'Campaign plan','30 in the first batch, 16 after that. The number of open buyer jobs sets the limit, not the budget.','job sites, new ads per month'],
+ ['kr','c','Tests per folder','%',4.3,8.7,0,50,0.1,'Assumed','2 and 4 tests from 46 folders. No one in electronics seems to have tried this, so there is no benchmark.','HubSpot, from 5 March'],
+ ['cb','c','Tests without a folder','%',0,null,0,50,0.5,'Assumed','Luminovo already offers a proof-of-value phase without commitment. If sales would have won some of these companies anyway, raise it.','HubSpot, meetings from cold outreach'],
+ ['cq','c','Tests that are qualified leads','%',80,null,5,100,1,'Assumed','higher than for ordinary meetings: each company has an open buyer job and has given us time and a parts list.','HubSpot, after each test'],
+ ['kc','c','Campaign cost','€',2693,null,0,20000,5,'Campaign plan','budget in version 2, partly from published prices and partly assumed.','invoices'],
+ ['k2','c','Cost of repeating the campaign','€',1210,null,0,20000,10,'Campaign plan','the same budget without the legal check, the German check and new cards. The 54 cards left over are enough. 10% contingency included.','invoices from the first round'],
+ ['hf','c','Hours per folder','h',1,null,0,20,0.5,'Assumed','to prepare and check one folder. Shown next to the cost, never added to it.','timing the first ten folders'],
+ ['ht','c','Hours per test','h',12,null,0,60,1,'Assumed','two hours with the customer, plus the agreement, the first parts list, the calculation and follow-up. Also shown separately.','the rehearsal in January'],
  ['ra','r','Accounts alerted a month','',10,null,0,200,1,'Assumed','about two or three named accounts a week that sales can really call.','radar log, "act" decisions'],
  ['rr','r','Meetings held per alerted account','%',7,10,0,50,0.5,'Assumed','a fresh reason to call should beat a cold call, by how much is unknown.','HubSpot, radar as source'],
  ['rc','r','Radar cost a year','€',1200,null,0,20000,100,'Assumed','€100 a month for the AI subscription.','invoice'],
@@ -216,14 +247,15 @@ const F = [
  ['sl','t','Extra win rate','pts',1,3,0,20,0.5,'Assumed','percentage points on top of the win rate. A small rise, because better proof is one reason among many.','win rate with and without the tool'],
  ['sc','t','Sales tool cost a year','€',500,null,0,20000,100,'Assumed','AI use and a native check of the German texts.','invoice'],
 ];
-const G = [['s','Used by several parts'],['c','Campaign: the RFQ kit'],['r','Market radar'],['h','Homepage message'],['t','Sales tool and battlecard']];
+const G = [['s','Used by several parts'],['c','Campaign: the open position'],['r','Market radar'],['h','Homepage message'],['t','Sales tool and battlecard']];
 
 // model:start
 function compute(v, countAll) {
   const p = x => x / 100, base = countAll ? 0 : p(v.base), out = {};
   const finish = (o, q) => { o.qualified = q; o.opps = q * p(v.opp); o.pipeline = o.opps * v.deal; o.deals = o.opps * p(v.win); o.revenue = o.deals * v.deal; return o; };
   const met = (reach, rate) => reach * Math.max(0, p(rate) - base);
-  out.c = finish({ reach: v.kits, met: met(v.kits, v.kr), cost: v.kc }, met(v.kits, v.kr) * p(v.mq));
+  const td = v.kits * Math.max(0, p(v.kr) - p(v.cb));
+  out.c = finish({ reach: v.kits, met: td, cost: v.kc }, td * p(v.cq));
   const ry = v.ra * 12;
   out.r = finish({ reach: ry, met: met(ry, v.rr), cost: v.rc }, met(ry, v.rr) * p(v.mq));
   const hy = v.hv * 12, extra = hy * p(v.hd) * p(v.hl);
@@ -250,6 +282,7 @@ const def = (f, s) => s === 'a' && f[5] !== null ? f[5] : f[4];
 const vals = s => Object.fromEntries(F.map(f => [f[0], edits[key(f, s)] ?? def(f, s)]));
 const num = n => n === 0 ? '0' : n < 0.05 ? '<0.1' : n < 10 ? (Math.round(n * 10) / 10).toString() : Math.round(n).toLocaleString('en-GB');
 const eur = n => '€' + (n >= 10000 ? Math.round(n / 100) * 100 : n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n)).toLocaleString('en-GB');
+const num2 = n => (Math.round(n * 100) / 100).toString();
 const eurx = n => '€' + Math.round(n).toLocaleString('en-GB');
 
 function build() {
@@ -272,7 +305,7 @@ function draw(skip) {
   F.forEach(f => ['i-', 'r-'].forEach(pre => { if (pre + f[0] !== skip) $(pre + f[0]).value = v[f[0]]; }));
   $('tq').textContent = num(T.qualified); $('tp').textContent = eur(T.pipeline); $('tr').textContent = eur(T.revenue); $('tc').textContent = eurx(T.cost);
 
-  const rows = [['c','Campaign','kits','meetings'],['r','Market radar','accounts alerted','meetings'],['h','Homepage message','visitors','extra demo requests'],['t','Sales tool and battlecard','open deals','']];
+  const rows = [['c','Campaign','folders','tests'],['r','Market radar','accounts alerted','meetings'],['h','Homepage message','visitors','extra demo requests'],['t','Sales tool and battlecard','open deals','']];
   const mx = Math.max(...rows.map(r => m[r[0]].revenue), 1);
   $('rows').innerHTML = rows.map(([k, n, u, w]) => { const o = m[k]; return `<tr><th scope="row">${n}</th>
     <td class="n" data-l="Reach"><span>${num(o.reach)}<small>${u}</small></span></td>
@@ -284,29 +317,36 @@ function draw(skip) {
   $('ov').textContent = `The totals at the top are ${v.over}% lower than the sum of the rows, because one deal can be touched by more than one part.`;
 
   // the decision always uses extra meetings only
-  const x = compute(v, false), c = x.c, pays = c.revenue >= c.cost, per = v.mq / 100 * v.opp / 100 * v.win / 100 * v.deal * v.kits;
-  const need = per > 0 ? v.base + c.cost / per * 100 : Infinity;
+  const x = compute(v, false), c = x.c, pays = c.revenue >= c.cost, per = v.cq / 100 * v.opp / 100 * v.win / 100 * v.deal;
   $('vt').textContent = pays ? 'Pays back in the first year on these numbers' : 'Does not pay back in the first year on these numbers';
   $('vt').className = 'tag ' + (pays ? 'ok' : 'bad');
-  const meets = v.kits * v.kr / 100, needM = Math.ceil(need * v.kits / 100 - 1e-9);
-  $('vx').textContent = need > 100 ? 'No meeting rate would make the first round break even in year one with these inputs.' : `To break even in the first year, the kits must lead to ${needM} meetings. These inputs give ${num(meets)}.` + (pays ? '' : ' I would still start: the first step risks €1,065 and shows whether the kit is good enough to send.');
+  const need = per > 0 ? Math.ceil(c.cost / per - 1e-9) : Infinity, days = v.kits * v.kr / 100, hours = v.kits * v.hf + days * v.ht;
+  const early = Math.min(30, v.kits) * v.kr / 100;
+  $('vx').textContent = (need > v.kits ? 'With these inputs, no number of tests would cover the cost in the first year.' : `To cover its cost in the first year, the campaign needs ${need} ${need === 1 ? 'test' : 'tests'}. These inputs give ${num(days)}.`) + ` It also takes the team about ${num(hours)} hours, which are not in the cost.` + (early < 2 ? ` The first 30 folders would bring only ${num(early)} on average, so this case would probably end at the stop check on 5 March, with less revenue than shown here.` : '');
   const sg = n => (n < 0 ? '−' : '+') + eurx(Math.abs(n));
   $('pay').innerHTML = payback(v).map((o, k) => `<tr><th scope="row">${['First round, first year', 'First round, two years', 'Second round, first year'][k]}</th><td class="n">${eurx(o.revenue)}</td><td class="n">${eurx(o.cost)}</td><td class="n ${o.net < 0 ? 'dn' : 'up'}">${sg(o.net)}</td></tr>`).join('');
-  $('pn').textContent = `Two years assumes that ${v.ren}% of new customers renew. A second round costs less because the design, legal and review work is already paid for. It assumes ${num(v.kits)} other companies that respond in the same way. All figures are averages: this case expects ${num(c.deals)} extra deals.`;
-  $('vo').textContent = `The homepage and the sales tool should start first. Together they cost ${eurx(x.h.cost + x.t.cost)}, bring about ${eur(x.h.revenue + x.t.revenue)} here, and mostly need working time. The campaign is the part that needs the money, and it reaches companies that don't know Luminovo yet.`;
+  $('pn').textContent = `Two years assumes that ${v.ren}% of new customers renew. A second round costs less because the legal and German checks and the cards are already paid for. It assumes ${num(v.kits)} other companies with an open job that respond in the same way. All figures are averages: this case expects ${num(c.deals)} extra deals.`;
+
+  const t = x.t.revenue, NEXT = 5000, breakEven = v.so * v.deal > 0 ? NEXT / (v.so * v.deal) * 100 : Infinity, extra = breakEven * (NEXT - v.sc) / NEXT;
+  $('nt').textContent = t >= NEXT ? 'Pays back in the first year on these numbers' : 'Does not pay back in the first year on these numbers';
+  $('nt').className = 'tag ' + (t >= NEXT ? 'ok' : 'bad');
+  $('nx').textContent = `It helps with deals that are already open, so one extra win counts. To cover €5,000, the win rate has to rise by ${isFinite(breakEven) ? num2(breakEven) : 'more than 100'} points; this case assumes ${num(v.sl)}. The tool brings no new leads. That is the campaign's job.`;
+  $('npay').innerHTML = [['As set here', t], ['Half of that', t / 2], ['No effect', 0]].map(([n, q]) => `<tr><th scope="row">${n}</th><td class="n">${eurx(q)}</td><td class="n">${eurx(NEXT)}</td><td class="n ${q < NEXT ? 'dn' : 'up'}">${sg(q - NEXT)}</td></tr>`).join('');
+  $('nh').textContent = (x.h.revenue > t ? `The homepage brings more on these inputs (${eur(x.h.revenue)}), but its result depends on traffic and demo rates I can't see. ` : `The homepage comes next with ${eur(x.h.revenue)}. `) + `The first table already assumes this rise in the win rate for ${eurx(v.sc)} a year. The other ${eurx(Math.max(0, NEXT - v.sc))}, mainly the customer cases, must add ${isFinite(extra) ? num2(Math.max(0, extra)) : 'more than 100'} points to pay for itself. I can't prove that yet.`;
+  $('nq').textContent = num(v.so / 4);
 
   const T0 = compute(v, all).total.revenue;
-  $('top3').innerHTML = F.filter(f => !['kc','rc','hc','sc','over','base','k2','ren'].includes(f[0])).map(f => [f, compute({ ...v, [f[0]]: v[f[0]] / 2 }, all).total.revenue])
+  $('top3').innerHTML = F.filter(f => !['kc','rc','hc','sc','over','base','k2','ren','cb','hf','ht'].includes(f[0])).map(f => [f, compute({ ...v, [f[0]]: v[f[0]] / 2 }, all).total.revenue])
     .sort((a, b) => a[1] - b[1]).slice(0, 4).map(([f, r]) => `<li><h3>${f[2]}</h3>${eur(T0)} would become ${eur(r)}. <span class="src">Find it in: ${f[11]}.</span></li>`).join('');
 
   const a = compute(v, true), mo = testMonths(v), pm = v.hv * v.hd / 100;
   const long = mo > 24 ? `about ${Math.round(mo / 12).toLocaleString('en-GB')} years` : `about ${Math.max(1, Math.round(mo))} months`;
   const K = [
-    ['Meetings held from kits', num(v.kits / 2 * v.kr / 100) + ' of ' + num(v.kits / 2) + ' kits', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' kits', 'Fewer than 3 by 26 February: wave 2 is not ordered'],
-    ['Opportunities from kits', num(a.c.opps / 4), num(a.c.opps), 'No more meetings per account than in the comparison group by 10 May: don\'t repeat it'],
+    ['Tests booked', num(Math.min(30, v.kits) * v.kr / 100) + ' of ' + num(Math.min(30, v.kits)) + ' folders', num(v.kits * v.kr / 100) + ' of ' + num(v.kits) + ' folders (final count 31 May)', 'Fewer than 2 by 5 March: no more folders go out'],
+    ['Opportunities from tests', 'Too early', num(a.c.opps), 'Tests happen but no deal opens: ask these companies what was missing'],
     ['Accounts alerted by the radar', num(v.ra), num(v.ra * 3) + ', with ' + num(v.ra * 3 * v.rr / 100) + ' meetings', 'Sales has not called half of them: send fewer alerts'],
     ['Homepage', 'Ten buyers, five of each type, can say what Luminovo does after five seconds', isFinite(mo) ? `Demo requests compared with today's ${num(pm)} a month. A split test would need ${long} to prove this increase` : 'No increase is set', 'Buyers can\'t say who it is for: change the headline again'],
-    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Reps open it once and stop: ask why before adding anything'],
+    ['Deals where reps used the sales tool', num(v.so / 12), num(v.so / 4), 'Fewer than 13 by day 90: stop spending on it and ask reps why'],
   ];
   $('kpi').innerHTML = K.map(k => `<tr><th scope="row">${k[0]}</th><td data-l="Day 30">${k[1]}</td><td data-l="Day 90">${k[2]}</td><td data-l="Change course if">${k[3]}</td></tr>`).join('');
 }

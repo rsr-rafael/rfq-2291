@@ -1,179 +1,26 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ringversuch RFQ-2291 · Code-Seite (Prototyp)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product marketing challenge: demo pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Rinter and ABC Social by name only; the free fonts are the closest match. Tokens from luminovo.com's CSS. */
-  :root { --ink:#1e0500; --ink2:#4b3733; --ink3:#62504d; --line:#e8e6e5; --line2:#d2cdcc; --paper:#fcfbfa;
-          --canvas:#ece4e0; --acid:#f0ff65; --violet:#6e45c2; --ok:#006450; --okbg:#ddf2e4; --bad:#992f2f; --badbg:#ffe5e5; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--canvas); color:var(--ink); font:16px/24px "ABC Social","Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; }
-  .proto { background:var(--acid); color:var(--ink); font-size:13px; line-height:18px; padding:8px 16px; text-align:center; } .proto [lang] { color:var(--ink2); }
-  .hero { background:radial-gradient(90% 90% at 88% 0%,#4b3733cc,transparent 70%),linear-gradient(165deg,#351e1a,#1e0500 58%); color:var(--paper); } .hero > div { max-width:720px; margin:0 auto; padding:28px 16px 40px; }
-  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
-  h1 { font-family:"Rinter","Instrument Sans","Helvetica Neue",Arial,sans-serif; font-size:48px; line-height:52px; margin:0 0 14px; font-weight:400; }
-  .eyebrow { font-size:16px; color:#d4cdca; margin-bottom:10px; }
-  .lead { color:#d4cdca; font-size:18px; line-height:27px; margin:0; }
-  .card { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:26px 28px; margin:0 0 12px; }
-  .card h2 { font:400 24px/30px "Rinter","Instrument Sans","Helvetica Neue",Arial,sans-serif; margin:0 0 10px; display:flex; gap:10px; align-items:center; }
-  .num { width:32px; height:32px; border-radius:8px; background:#ebdfff; color:#4e3a73; font-size:18px; display:inline-flex; align-items:center; justify-content:center; flex:none; }
-  .done .num { background:var(--okbg); color:var(--ok); }
-  .card p { margin:6px 0; color:var(--ink2); font-size:15px; }
-  .locked { opacity:.45; pointer-events:none; }
-  button, .btn { font:inherit; font-size:15px; font-weight:500; background:linear-gradient(90deg,#1e0500,#4b3733 50%,#1e0500); color:var(--paper); border:0; border-radius:6px; padding:12px 16px; cursor:pointer; text-decoration:none; display:inline-block; margin-top:8px; }
-  button.secondary, .btn.secondary { background:#1e050014; color:var(--ink); }
-  button:disabled { opacity:.45; cursor:default; } button:hover:enabled, .btn:hover { filter:brightness(1.2); } :focus-visible { outline:2px solid #8c5cf0; outline-offset:2px; }
-  label { display:block; font-size:14px; color:var(--ink2); margin:10px 0 4px; }
-  input, select { font:inherit; font-size:15px; width:100%; padding:8px 10px; border:1px solid #8e8280; border-radius:8px; background:#fff; color:var(--ink); }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
-  .note { font-size:13px; color:var(--ink3); }
-  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
-  td, th { text-align:left; padding:6px 8px; border-top:1px solid var(--line); vertical-align:top; }
-  .tag { white-space:nowrap; font-size:12px; padding:1px 8px; border-radius:4px; }
-  .tag.ok { background:var(--okbg); color:var(--ok); } .tag.bad { background:var(--badbg); color:var(--bad); }
-  .bon { width:76mm; max-width:100%; margin:12px auto 0; background:#fff; padding:5mm 4mm; font:12px/1.5 "ABC Social Mono","JetBrains Mono",Menlo,monospace; box-shadow:0 8px 24px rgba(30,5,0,.1); }
-  .bon .c { text-align:center; } .bon .sep { border-top:1px dashed var(--ink); margin:6px 0; }
-  .bon .row { display:flex; justify-content:space-between; gap:6px; } .bon .b { font-weight:700; }
-  .err { color:var(--bad); font-size:14px; }
-  @media (max-width:560px) { .grid { grid-template-columns:1fr; } h1 { font-size:36px; line-height:40px; } }
-  html:not(.is-en) .en, html.is-en .de { display:none; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; } #lang { margin:0; padding:7px 14px; background:#fcfbfa1f; font-size:14px; }
+*{box-sizing:border-box;margin:0}body{background:#ece4e0;color:#1e0500;font:17px/1.5 "ABC Social","Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
+h1,h2{font-family:"Rinter","Instrument Sans","Helvetica Neue",Arial,sans-serif;font-weight:400;line-height:1.15}
+.w{max-width:960px;margin:0 auto;padding:0 24px}header{color:#fcfbfa;padding:28px 0 64px;background:radial-gradient(90% 90% at 88% 0%,#4b3733cc,transparent 70%),linear-gradient(165deg,#351e1a,#1e0500 58%)}
+header svg,header svg path{color:#fcfbfa;fill:#fcfbfa}header svg{width:140px;height:auto;display:block;margin-bottom:64px}h1{font-size:clamp(32px,5vw,48px);max-width:16em}
+main.w{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;padding-top:32px;padding-bottom:64px}
+a{display:block;background:#fcfbfa;border-radius:10px;padding:28px;color:inherit;text-decoration:none}a:hover,a:focus-visible{outline:2px solid #6e45c2}h2{font-size:25px;margin-bottom:8px}p{color:#4b3733}
 </style>
 </head>
 <body>
-<div class="proto"><b>Prototyp eines Bewerbers, keine offizielle Seite von Luminovo.</b> Läuft nur in Ihrem Browser, es wird nichts gesendet.<br><span lang="en">Prototype by a job applicant, not an official Luminovo page. Nothing is sent.</span></div>
-<header class="hero"><div>
-  <div class="top"><svg class="logo" viewBox="0 0 140 19" fill="currentColor" role="img" aria-label="Luminovo" style="display:block;width:150px;height:auto;margin-bottom:28px"><path d="M81.3165 0.000264257H78.3979V2.88735H81.3165V0.000264257Z"/><path d="M31.4972 12.5065C31.4972 14.2183 30.0943 15.606 28.3637 15.606L28.3634 0.000103552H31.4972V12.5065Z"/><path d="M81.3165 7.52526C81.3165 5.93087 80.0097 4.6383 78.3979 4.6383L78.3977 18.7058H81.3165V7.52526Z"/><path d="M39.6002 15.6062V18.706H31.4968C29.7663 18.706 28.3637 17.3178 28.3637 15.606L39.6002 15.6062Z"/><path d="M49.6725 18.706H52.5361V4.86372H49.6185V12.64C49.6185 15.2588 48.1056 16.488 46.4847 16.488C44.6747 16.488 43.486 15.3122 43.486 13.1477V4.86372H40.5684V13.5485C40.5684 17.1026 42.6216 19 45.6202 19C47.4032 19 48.7809 18.3318 49.6725 17.0224V18.706Z"/><path d="M58.0109 10.8763C58.0109 8.3376 59.4967 7.05489 61.1175 7.05489C62.7655 7.05489 64.0082 8.1239 64.0082 10.2884V18.706H66.9258V10.8763C66.9258 8.3643 68.4116 7.05489 70.0326 7.05489C71.6804 7.05489 72.923 8.1239 72.923 10.2884V18.706H75.8407V9.88753C75.8407 5.986 73.4633 4.54298 70.7349 4.54298C68.8168 4.54298 67.1689 5.34465 66.2234 6.86788C65.3319 5.23786 63.684 4.54298 62.036 4.54298C60.172 4.54298 58.7673 5.26455 57.9568 6.52044C57.9568 5.60551 57.207 4.86372 56.2819 4.86372H55.0933V18.706H58.0109V10.8763Z"/><path d="M86.7913 11.09C86.7913 8.36426 88.3043 7.05485 90.0332 7.05485C91.9512 7.05485 93.0859 8.36426 93.0859 10.4219V18.7059H96.0035V10.0745C96.0035 6.49371 94.0584 4.54294 90.9517 4.54294C89.1147 4.54294 87.6289 5.29121 86.7644 6.57393C86.7644 6.12034 86.5823 5.68531 86.258 5.36457C85.9338 5.04382 85.4941 4.86369 85.0355 4.86369C84.4188 4.86369 83.8737 4.86369 83.8737 4.86369V18.7059H86.7913V11.09Z"/><path d="M104.908 19C108.852 19 112.067 16.1139 112.067 11.678C112.067 7.3489 108.933 4.54294 104.908 4.54294C100.936 4.54294 97.7487 7.40229 97.7487 11.678C97.7487 16.194 100.936 19 104.908 19ZM104.908 16.4612C102.449 16.4612 100.747 14.5105 100.747 11.678C100.747 9.00562 102.422 7.08167 104.908 7.08167C107.366 7.08167 109.068 9.00562 109.068 11.678C109.068 14.5373 107.366 16.4612 104.908 16.4612Z"/><path d="M125.682 4.86372H122.765L118.956 15.4726L115.146 4.86372H112.067L117.281 18.706H120.468L125.682 4.86372Z"/><path d="M132.841 19C136.785 19 140 16.1139 140 11.678C140 7.3489 136.866 4.54294 132.841 4.54294C128.87 4.54294 125.682 7.40229 125.682 11.678C125.682 16.194 128.87 19 132.841 19ZM132.841 16.4612C130.383 16.4612 128.681 14.5105 128.681 11.678C128.681 9.00562 130.356 7.08167 132.841 7.08167C135.299 7.08167 137.001 9.00562 137.001 11.678C137.001 14.5373 135.299 16.4612 132.841 16.4612Z"/><path d="M18.9106 6.22423V18.7058H10.0987C10.0987 18.7058 10.6869 6.22423 18.9106 6.22423Z"/><path d="M0 12.4816V3.15511e-05H8.81194C8.81194 3.15511e-05 8.22373 12.4816 0 12.4816Z"/><path d="M10.3979 0H12.3974C15.9936 0 18.9106 2.78772 18.9106 6.22423L9.08203 6.22434C10.2514 3.10939 10.3979 0 10.3979 0Z"/><path d="M8.51317 18.7058H6.51365C2.91747 18.7058 0 15.9181 0 12.4816L9.82907 12.4814C8.65967 15.5964 8.51317 18.7058 8.51317 18.7058Z"/></svg><button id="lang" type="button" lang="en">English</button></div>
-  <div class="eyebrow">Angebots-Ringversuch RFQ-2291 rev D · Code <span id="code">RV-7K3M</span></div>
-  <h1><span class="de">Ihre Testanfrage</span><span class="en" lang="en">Your test request</span></h1>
-  <p class="lead"><span class="de">Diese Seite gehört zu dem Paket von Luminovo. Die Anfrage ist ein Test, keine echte Kundenanfrage. Bevor Sie etwas herunterladen, sehen Sie hier, was erfasst wird.</span><span class="en" lang="en">This page belongs to the parcel from Luminovo. The request is a test, not a real customer request. Before you download anything, see here what is recorded.</span></p>
-</div></header>
-<main>
-
-  <section class="card" id="s1">
-    <h2><span class="num">1</span> <span class="de">Was erfasst wird</span><span class="en" lang="en">What is recorded</span></h2>
-    <p><span class="de"><b>Erfasst:</b> dass dieser Code genutzt und ein Ergebnis hochgeladen wurde, auch um uns dazu bei Ihnen zu melden. Zeitpunkte werden weder ausgewertet noch gedruckt.</span><span class="en" lang="en"><b>Recorded:</b> that this code was used and a result was uploaded, also so that we can contact you about it. Times are neither evaluated nor printed.</span></p>
-    <p><span class="de"><b>Ausgewertet:</b> zugeordnete Positionen und gefundene Probleme. Keine Preise, Stundensätze oder Margen, keine Fragen zu Ihrem Team oder Ihrer Software.</span><span class="en" lang="en"><b>Evaluated:</b> lines matched to a part and problems found. No prices, hourly rates or margins, no questions about your team or your software.</span></p>
-    <p><span class="de"><b>Gesamtbericht:</b> Nach der Runde erhalten alle Teilnehmenden den anonymen Gesamtbericht per E-Mail. Quartile, ab 10 Ergebnissen, ohne Namen.</span><span class="en" lang="en"><b>Overall report:</b> after the round, everyone who took part gets the anonymous report by email. Quartiles, from 10 results, no names.</span></p>
-    <p class="note"><span class="de">Innerhalb von 48 Stunden nach Zustellung (an Werktagen) rufen wir Sie einmal an. Wenn Sie das nicht wünschen, genügt eine kurze Nachricht an [E-Mail, Telefon].</span><span class="en" lang="en">We call you once within 48 hours of delivery (on working days). If you would rather not be called, a short message to [email, phone] is enough.</span></p>
-  </section>
-
-  <section class="card" id="s2">
-    <h2><span class="num">2</span> <span class="de">Stückliste herunterladen</span><span class="en" lang="en">Download the parts list</span></h2>
-    <p><span class="de">12 Positionen, Excel-kompatibel (CSV, Semikolon). Drei der zwölf Positionen haben ein Problem.</span><span class="en" lang="en">12 lines, opens in Excel (CSV, semicolon). Three of the twelve lines have a problem. The file itself is in German.</span></p>
-    <a class="btn" id="dl" href="RFQ-2291-revD_BOM.csv" download><span class="de">Stückliste laden</span><span class="en" lang="en">Download the list</span></a>
-    <button class="secondary" id="live" disabled><span class="de">Lieber gemeinsam in 30 Minuten</span><span class="en" lang="en">Do it together in 30 minutes</span></button>
-    <p class="note"><span class="de">Gemeinsam heißt: Sie bearbeiten die 12 Positionen live mit einer Kollegin oder einem Kollegen von Luminovo. Gemeinsam bearbeitete Ergebnisse fließen nicht in die Quartile ein. Im Prototyp ist die Terminbuchung abgeschaltet.</span><span class="en" lang="en">Together means: you go through the 12 lines live with someone from Luminovo. These results do not count towards the quartiles. Booking is switched off in this prototype.</span></p>
-  </section>
-
-  <section class="card" id="s3">
-    <h2><span class="num">3</span> <span class="de">Ausgefüllte Stückliste hochladen</span><span class="en" lang="en">Upload the completed list</span></h2>
-    <p><span class="de">Bitte die gleiche Datei mit Ihren Einträgen in den Spalten für angebotene Teilenummer, Verfügbarkeit und Kommentar. Rückfragen gehören in die Kommentarspalte.</span><span class="en" lang="en">Please use the same file, with your entries in the columns for offered part number, availability and comment. Questions go in the comment column.</span></p>
-    <label for="file"><span class="de">Datei (CSV)</span><span class="en" lang="en">File (CSV)</span></label>
-    <input type="file" id="file" accept=".csv,text/csv">
-    <div class="grid">
-      <div><label for="active"><span class="de">Bearbeitungszeit in Minuten (freiwillig)</span><span class="en" lang="en">Time spent in minutes (optional)</span></label><input id="active" type="number" min="1" max="600" placeholder="Ihre eigene Angabe" data-en="your own estimate"></div>
-      <div><label for="mail"><span class="de">E-Mail für den Gesamtbericht</span><span class="en" lang="en">Email for the overall report</span></label><input id="mail" type="email" placeholder="im Prototyp abgeschaltet" data-en="switched off in this prototype" disabled></div>
-    </div>
-    <button id="up"><span class="de">Hochladen</span><span class="en" lang="en">Upload</span></button>
-    <button id="demo" class="secondary"><span class="de">Beispiel ohne Datei ansehen</span><span class="en" lang="en">See an example without a file</span></button>
-    <p class="err" id="err"></p>
-  </section>
-
-  <section class="card locked" id="s4">
-    <h2><span class="num">4</span> <span class="de">Ihr Ergebnis</span><span class="en" lang="en">Your result</span></h2>
-    <div id="result"></div>
-    <div class="bon" id="bon"></div>
-    <button class="secondary" id="reset" style="display:block;margin:14px auto 0"><span class="de">Test zurücksetzen</span><span class="en" lang="en">Reset the test</span></button>
-  </section>
+<div style="background:#f0ff65;color:#1e0500;font:14px/20px 'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;padding:8px 16px;text-align:center">Prototype by a job applicant, not an official Luminovo page.</div>
+<header><div class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 19" width="140" height="19" fill="#1e0500" role="img" aria-label="Luminovo"><title>Luminovo</title><path d="M81.3165 0.000264257H78.3979V2.88735H81.3165V0.000264257Z"/><path d="M31.4972 12.5065C31.4972 14.2183 30.0943 15.606 28.3637 15.606L28.3634 0.000103552H31.4972V12.5065Z"/><path d="M81.3165 7.52526C81.3165 5.93087 80.0097 4.6383 78.3979 4.6383L78.3977 18.7058H81.3165V7.52526Z"/><path d="M39.6002 15.6062V18.706H31.4968C29.7663 18.706 28.3637 17.3178 28.3637 15.606L39.6002 15.6062Z"/><path d="M49.6725 18.706H52.5361V4.86372H49.6185V12.64C49.6185 15.2588 48.1056 16.488 46.4847 16.488C44.6747 16.488 43.486 15.3122 43.486 13.1477V4.86372H40.5684V13.5485C40.5684 17.1026 42.6216 19 45.6202 19C47.4032 19 48.7809 18.3318 49.6725 17.0224V18.706Z"/><path d="M58.0109 10.8763C58.0109 8.3376 59.4967 7.05489 61.1175 7.05489C62.7655 7.05489 64.0082 8.1239 64.0082 10.2884V18.706H66.9258V10.8763C66.9258 8.3643 68.4116 7.05489 70.0326 7.05489C71.6804 7.05489 72.923 8.1239 72.923 10.2884V18.706H75.8407V9.88753C75.8407 5.986 73.4633 4.54298 70.7349 4.54298C68.8168 4.54298 67.1689 5.34465 66.2234 6.86788C65.3319 5.23786 63.684 4.54298 62.036 4.54298C60.172 4.54298 58.7673 5.26455 57.9568 6.52044C57.9568 5.60551 57.207 4.86372 56.2819 4.86372H55.0933V18.706H58.0109V10.8763Z"/><path d="M86.7913 11.09C86.7913 8.36426 88.3043 7.05485 90.0332 7.05485C91.9512 7.05485 93.0859 8.36426 93.0859 10.4219V18.7059H96.0035V10.0745C96.0035 6.49371 94.0584 4.54294 90.9517 4.54294C89.1147 4.54294 87.6289 5.29121 86.7644 6.57393C86.7644 6.12034 86.5823 5.68531 86.258 5.36457C85.9338 5.04382 85.4941 4.86369 85.0355 4.86369C84.4188 4.86369 83.8737 4.86369 83.8737 4.86369V18.7059H86.7913V11.09Z"/><path d="M104.908 19C108.852 19 112.067 16.1139 112.067 11.678C112.067 7.3489 108.933 4.54294 104.908 4.54294C100.936 4.54294 97.7487 7.40229 97.7487 11.678C97.7487 16.194 100.936 19 104.908 19ZM104.908 16.4612C102.449 16.4612 100.747 14.5105 100.747 11.678C100.747 9.00562 102.422 7.08167 104.908 7.08167C107.366 7.08167 109.068 9.00562 109.068 11.678C109.068 14.5373 107.366 16.4612 104.908 16.4612Z"/><path d="M125.682 4.86372H122.765L118.956 15.4726L115.146 4.86372H112.067L117.281 18.706H120.468L125.682 4.86372Z"/><path d="M132.841 19C136.785 19 140 16.1139 140 11.678C140 7.3489 136.866 4.54294 132.841 4.54294C128.87 4.54294 125.682 7.40229 125.682 11.678C125.682 16.194 128.87 19 132.841 19ZM132.841 16.4612C130.383 16.4612 128.681 14.5105 128.681 11.678C128.681 9.00562 130.356 7.08167 132.841 7.08167C135.299 7.08167 137.001 9.00562 137.001 11.678C137.001 14.5373 135.299 16.4612 132.841 16.4612Z"/><path d="M18.9106 6.22423V18.7058H10.0987C10.0987 18.7058 10.6869 6.22423 18.9106 6.22423Z"/><path d="M0 12.4816V3.15511e-05H8.81194C8.81194 3.15511e-05 8.22373 12.4816 0 12.4816Z"/><path d="M10.3979 0H12.3974C15.9936 0 18.9106 2.78772 18.9106 6.22423L9.08203 6.22434C10.2514 3.10939 10.3979 0 10.3979 0Z"/><path d="M8.51317 18.7058H6.51365C2.91747 18.7058 0 15.9181 0 12.4816L9.82907 12.4814C8.65967 15.5964 8.51317 18.7058 8.51317 18.7058Z"/></svg>
+<h1>Two tools you can try in the browser</h1></div></header>
+<main class="w">
+<a href="sales/"><h2>Case finder for sales calls</h2><p>Enter the industry, the contact and the objection. Get the customer story that fits, with its source.</p></a>
+<a href="impact/"><h2>Impact model</h2><p>Change any number and see what it does to leads, pipeline and revenue.</p></a>
 </main>
-
-<script>
-// Trap lines and what each problem is.
-const TRAPS = {
-  2: ['Falsche Variante: Rollen-Code mit schlechter Verfügbarkeit, die bestellbare Variante existiert', 'Wrong variant: reel code with poor availability, although a variant you can order exists'],
-  8: ['Keine Spannung angegeben: 4,7 µF 1206 gibt es mit 50 V und 100 V, der Zwischenkreis braucht die höhere', 'No voltage given: 4.7 µF 1206 comes in 50 V and 100 V, and the DC link needs the higher one']
-};
-// Trap 1 (lifecycle / end of life) is picked from live data in the print week; the prototype carries two of three.
-const code = new URLSearchParams(location.search).get('code') || 'RV-7K3M';
-document.getElementById('code').textContent = code;
-// Only the scored result is kept, locally and without any timestamp. v2 key, so an old v1 entry is never read.
-const K = 'rv2-' + code;
-let store = {};
-try { store = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { store = {}; }
-const save = () => { try { localStorage.setItem(K, JSON.stringify(store)); } catch (e) { /* storage blocked: the page still works */ } };
-const $ = id => document.getElementById(id);
-const L = (de, en) => `<span class="de">${de}</span><span class="en" lang="en">${en}</span>`;
-const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
-
-function render() {
-  if (store.result) { $('s3').classList.add('done', 'locked'); $('s4').classList.remove('locked'); showResult(store.result); }
-}
-
-function parseCSV(text) {
-  text = text.replace(/^\uFEFF/, '');
-  const sep = (text.split('\n')[0].match(/;/g) || []).length >= (text.split('\n')[0].match(/,/g) || []).length ? ';' : ',';
-  const rows = []; let row = [], cell = '', q = false;
-  for (let i = 0; i < text.length; i++) { const ch = text[i];
-    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
-    else if (ch === '"') q = true; else if (ch === sep) { row.push(cell); cell = ''; }
-    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
-    else cell += ch; }
-  if (cell || row.length) { row.push(cell); rows.push(row); }
-  return rows.filter(r => r.some(c => c.trim()));
-}
-const col = (head, re) => head.findIndex(h => re.test(h));
-
-$('up').addEventListener('click', async () => {
-  $('err').textContent = '';
-  const f = $('file').files[0];
-  if (!f) { $('err').innerHTML = L('Bitte zuerst die ausgefüllte Datei wählen.', 'Please choose the completed file first.'); return; }
-  const rows = parseCSV(await f.text()), head = rows[0] || [];
-  const iPos = col(head, /^pos/i), iMpn = col(head, /angebotene/i), iAv = col(head, /verfügbar|lieferzeit/i), iCom = col(head, /kommentar|rückfrage/i);
-  if (iPos < 0 || iMpn < 0) { $('err').innerHTML = L('Spalten nicht gefunden. Bitte die heruntergeladene Datei verwenden.', 'Columns not found. Please use the file you downloaded.'); return; }
-  let matched = 0; const found = {};
-  for (const r of rows.slice(1)) {
-    const pos = parseInt(r[iPos], 10), mpn = (r[iMpn] || '').trim(), note = [(r[iAv] || ''), (r[iCom] || '')].join(' ').trim();
-    if (mpn) matched++;
-    if (TRAPS[pos]) found[pos] = note.length >= 3;   // stub rule: a written note on the trap line counts; a person scores the real run
-  }
-  store.result = { matched: Math.min(matched, 12), found, active: +$('active').value || null };
-  save(); render();
-});
-
-// For visitors on a phone: made-up entries, marked as an example on the receipt.
-$('demo').addEventListener('click', () => { store.result = { matched: 11, found: { 2: true, 8: false }, active: null, example: true }; save(); render(); $('s4').scrollIntoView({ behavior: 'smooth' }); });
-
-function showResult(r) {
-  const n = Object.values(r.found).filter(Boolean).length;
-  let t = '<table><tr><th>Pos.</th><th>Problem</th><th>' + L('Ihr Eintrag', 'Your entry') + '</th></tr>';
-  for (const [pos, d] of Object.entries(TRAPS)) t += `<tr><td>${pos}</td><td>${L(...d)}</td><td><span class="tag ${r.found[pos] ? 'ok' : 'bad'}">${r.found[pos] ? L('angemerkt', 'noted') : L('nicht angemerkt', 'not noted')}</span></td></tr>`;
-  $('result').innerHTML = '<p>' + L('Die Probleme sind jetzt sichtbar. Im Prototyp sind zwei von drei eingesetzt; das dritte (Abkündigung) wird in der Druckwoche aus aktuellen Daten gewählt. Im Prototyp zählt eine Notiz in der Zeile als gefunden; im echten Ringversuch prüft ein Mensch jede Notiz.', 'The problems are now visible. The prototype contains two of the three; the third (an end-of-life part) is chosen from current data in the week of printing. In the prototype, any note on the line counts as found; in the real test a person checks every note.') + '</p>' + t + '</table>';
-  const row = (a, b) => `<div class="row"><span>${a}</span><span>${b}</span></div>`;
-  $('bon').innerHTML = `<svg class="logo" viewBox="0 0 140 19" fill="currentColor" role="img" aria-label="Luminovo" style="display:block;width:44mm;height:auto;margin:0 auto 2mm;color:#000"><path d="M81.3165 0.000264257H78.3979V2.88735H81.3165V0.000264257Z"/><path d="M31.4972 12.5065C31.4972 14.2183 30.0943 15.606 28.3637 15.606L28.3634 0.000103552H31.4972V12.5065Z"/><path d="M81.3165 7.52526C81.3165 5.93087 80.0097 4.6383 78.3979 4.6383L78.3977 18.7058H81.3165V7.52526Z"/><path d="M39.6002 15.6062V18.706H31.4968C29.7663 18.706 28.3637 17.3178 28.3637 15.606L39.6002 15.6062Z"/><path d="M49.6725 18.706H52.5361V4.86372H49.6185V12.64C49.6185 15.2588 48.1056 16.488 46.4847 16.488C44.6747 16.488 43.486 15.3122 43.486 13.1477V4.86372H40.5684V13.5485C40.5684 17.1026 42.6216 19 45.6202 19C47.4032 19 48.7809 18.3318 49.6725 17.0224V18.706Z"/><path d="M58.0109 10.8763C58.0109 8.3376 59.4967 7.05489 61.1175 7.05489C62.7655 7.05489 64.0082 8.1239 64.0082 10.2884V18.706H66.9258V10.8763C66.9258 8.3643 68.4116 7.05489 70.0326 7.05489C71.6804 7.05489 72.923 8.1239 72.923 10.2884V18.706H75.8407V9.88753C75.8407 5.986 73.4633 4.54298 70.7349 4.54298C68.8168 4.54298 67.1689 5.34465 66.2234 6.86788C65.3319 5.23786 63.684 4.54298 62.036 4.54298C60.172 4.54298 58.7673 5.26455 57.9568 6.52044C57.9568 5.60551 57.207 4.86372 56.2819 4.86372H55.0933V18.706H58.0109V10.8763Z"/><path d="M86.7913 11.09C86.7913 8.36426 88.3043 7.05485 90.0332 7.05485C91.9512 7.05485 93.0859 8.36426 93.0859 10.4219V18.7059H96.0035V10.0745C96.0035 6.49371 94.0584 4.54294 90.9517 4.54294C89.1147 4.54294 87.6289 5.29121 86.7644 6.57393C86.7644 6.12034 86.5823 5.68531 86.258 5.36457C85.9338 5.04382 85.4941 4.86369 85.0355 4.86369C84.4188 4.86369 83.8737 4.86369 83.8737 4.86369V18.7059H86.7913V11.09Z"/><path d="M104.908 19C108.852 19 112.067 16.1139 112.067 11.678C112.067 7.3489 108.933 4.54294 104.908 4.54294C100.936 4.54294 97.7487 7.40229 97.7487 11.678C97.7487 16.194 100.936 19 104.908 19ZM104.908 16.4612C102.449 16.4612 100.747 14.5105 100.747 11.678C100.747 9.00562 102.422 7.08167 104.908 7.08167C107.366 7.08167 109.068 9.00562 109.068 11.678C109.068 14.5373 107.366 16.4612 104.908 16.4612Z"/><path d="M125.682 4.86372H122.765L118.956 15.4726L115.146 4.86372H112.067L117.281 18.706H120.468L125.682 4.86372Z"/><path d="M132.841 19C136.785 19 140 16.1139 140 11.678C140 7.3489 136.866 4.54294 132.841 4.54294C128.87 4.54294 125.682 7.40229 125.682 11.678C125.682 16.194 128.87 19 132.841 19ZM132.841 16.4612C130.383 16.4612 128.681 14.5105 128.681 11.678C128.681 9.00562 130.356 7.08167 132.841 7.08167C135.299 7.08167 137.001 9.00562 137.001 11.678C137.001 14.5373 135.299 16.4612 132.841 16.4612Z"/><path d="M18.9106 6.22423V18.7058H10.0987C10.0987 18.7058 10.6869 6.22423 18.9106 6.22423Z"/><path d="M0 12.4816V3.15511e-05H8.81194C8.81194 3.15511e-05 8.22373 12.4816 0 12.4816Z"/><path d="M10.3979 0H12.3974C15.9936 0 18.9106 2.78772 18.9106 6.22423L9.08203 6.22434C10.2514 3.10939 10.3979 0 10.3979 0Z"/><path d="M8.51317 18.7058H6.51365C2.91747 18.7058 0 15.9181 0 12.4816L9.82907 12.4814C8.65967 15.5964 8.51317 18.7058 8.51317 18.7058Z"/></svg><div class="c">Angebots-Ringversuch</div><div class="c">RFQ-2291 rev D</div><div class="sep"></div>`
-    + row('Code', esc(code)) + (r.example ? '<div class="c b">' + L('BEISPIEL · KEINE MESSUNG', 'EXAMPLE · NOT A MEASUREMENT') + '</div>' : '') + '<div class="sep"></div><div class="b">' + L('IHR ERGEBNIS', 'YOUR RESULT') + '</div>'
-    + row(L('Bauteil zugeordnet', 'Part matched'), r.matched + ' /12') + row(L('Probleme angemerkt', 'Problems noted'), n + ' /' + Object.keys(TRAPS).length + ' (' + L('Prototyp', 'prototype') + ')')
-    + (r.active ? row(L('Bearbeitungszeit*', 'Time spent*'), r.active + ' min') : '')
-    + '<div class="sep"></div><div class="b">' + L('LUMINOVO, GLEICHE DATEI', 'LUMINOVO, SAME FILE') + '</div>'
-    + [['Bauteil zugeordnet (von 12)', 'Part matched (of 12)'], ['Probleme gefunden (von 3)', 'Problems found (of 3)'], ['Übersehen (Anzahl und Positionen)', 'Missed (number and lines)']].map(l => `<div>${L(...l)}</div><div style="text-align:right">${L('[aus dem Lauf vor Versand]', '[from the run before shipping]')}</div>`).join('')
-    + '<div style="font-size:10px">' + L('Lauf von: [Name], am [Datum], kannte die Lösung nicht', 'Run by: [name], on [date], had not seen the answers') + '</div>'
-    + '<div class="sep"></div><div style="font-size:10px">' + L('Gesamtbericht: nach der Runde per E-Mail an alle Teilnehmenden. Quartile, ab 10 Ergebnissen, ohne Namen.', 'Overall report: by email to everyone who took part, after the round. Quartiles, from 10 results, no names.')
-    + (r.active ? '<br>' + L('* Ihre eigene Angabe. Wir messen keine Zeit.', '* Your own estimate. We do not measure time.') : '') + '</div>';
-}
-function setLang(en) {
-  document.documentElement.classList.toggle('is-en', en); document.documentElement.lang = en ? 'en' : 'de';
-  $('lang').textContent = en ? 'Deutsch' : 'English'; $('lang').lang = en ? 'de' : 'en';
-  document.querySelectorAll('[data-en]').forEach(i => { i.dataset.de = i.dataset.de || i.placeholder; i.placeholder = en ? i.dataset.en : i.dataset.de; });
-}
-$('lang').addEventListener('click', () => setLang(document.documentElement.lang !== 'en'));
-setLang(new URLSearchParams(location.search).get('lang') === 'en');   // German unless the link says ?lang=en
-$('reset').addEventListener('click', () => { try { localStorage.removeItem(K); } catch (e) {} location.reload(); });
-render();
-</script>
 </body>
 </html>
